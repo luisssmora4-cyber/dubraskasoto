@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "src": "assets/polas/pola_01.jpg",
+    "label": "Rostro Frontal · Luz Natural",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 2,
+    "src": "assets/polas/pola_02.jpg",
+    "label": "Cuerpo Completo · Frente",
+    "w": 959,
+    "h": 1439
+  },
+  {
+    "id": 3,
+    "src": "assets/polas/pola_03.jpg",
+    "label": "Perfil Lateral · Estudio",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 4,
+    "src": "assets/polas/pola_04.jpg",
+    "label": "Plano 3/4 · Body Negro",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 5,
+    "src": "assets/polas/pola_05.jpg",
+    "label": "Cuerpo Completo · Look Rosa",
+    "w": 959,
+    "h": 1439
+  },
+  {
+    "id": 6,
+    "src": "assets/polas/pola_06.jpg",
+    "label": "Close-Up Beauty · Natural",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 7,
+    "src": "assets/polas/pola_07.jpg",
+    "label": "Cuerpo Completo · Denim",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 8,
+    "src": "assets/polas/pola_08.jpg",
+    "label": "Perfil Espalda · Cuerpo Completo",
+    "w": 959,
+    "h": 1440
+  },
+  {
+    "id": 9,
+    "src": "assets/polas/pola_09.jpg",
+    "label": "Medio Plano · Cabello Arriba",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 10,
+    "src": "assets/polas/pola_10.jpg",
+    "label": "Retrato Natural · Frente",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 11,
+    "src": "assets/polas/pola_11.jpg",
+    "label": "Plano Medio · Top Rosa",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 12,
+    "src": "assets/polas/pola_12.jpg",
+    "label": "Plano Americano · Body Negro",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 13,
+    "src": "assets/polas/pola_13.jpg",
+    "label": "Cuerpo Completo · Pose Libre",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 14,
+    "src": "assets/polas/pola_14.jpg",
+    "label": "Sonrisa Natural · Close-Up",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 15,
+    "src": "assets/polas/pola_15.jpg",
+    "label": "Detalle Perfil · Natural",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 16,
+    "src": "assets/polas/pola_16.jpg",
+    "label": "Ángulo 3/4 · Silueta",
+    "w": 959,
+    "h": 1440
+  },
+  {
+    "id": 17,
+    "src": "assets/polas/pola_17.jpg",
+    "label": "Cuerpo Completo · Relax",
+    "w": 959,
+    "h": 1439
+  },
+  {
+    "id": 18,
+    "src": "assets/polas/pola_18.jpg",
+    "label": "Retrato Suave · Luz Estudio",
+    "w": 960,
+    "h": 1440
+  }
+]

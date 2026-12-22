@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='32%' cy='28%' r='70%'><stop offset='0%' stop-color='%23e0f2fe'/><stop offset='55%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%230284c7'/></radialGradient></defs><circle cx='32' cy='32' r='30' fill='url(%23g)'/><rect x='23' y='24' width='4.5' height='16' rx='2.25' fill='%23fff'/><rect x='36.5' y='24' width='4.5' height='16' rx='2.25' fill='%23fff'/></svg>" />
+    <title>iPhone 17 Pro Max · Media Kit Dubraska Soto 2027</title>
+    <style>
+      :root {
+        --bg: #08111b;
+        --panel: rgba(12, 24, 38, 0.88);
+        --border: rgba(186, 230, 253, 0.16);
+        --text: #f4faff;
+        --muted: rgba(224, 242, 254, 0.65);
+        --sky: #38bdf8;
+        --sky-deep: #0284c7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.2) 0%, rgba(8, 17, 27, 0.96) 54%),
+          #060d15;
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+      .app {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 16px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(18px);
+        z-index: 20;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background: var(--sky);
+        box-shadow: 0 0 12px var(--sky);
+      }
+      .title {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.015em;
+      }
+      .spec {
+        font-size: 11px;
+        color: var(--muted);
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(56, 189, 248, 0.08);
+        font-variant-numeric: tabular-nums;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 5px 11px;
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.18s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .btn:hover {
+        border-color: rgba(56, 189, 248, 0.7);
+        color: #bae6fd;
+      }
+      .btn.active {
+        background: linear-gradient(135deg, #38bdf8, #0284c7);
+        border-color: rgba(255, 255, 255, 0.65);
+        color: #ffffff;
+        box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
+      }
+      .navstrip {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 7px 14px;
+        background: rgba(8, 17, 27, 0.8);
+        border-bottom: 1px solid rgba(186, 230, 253, 0.08);
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .navpill {
+        appearance: none;
+        border: 1px solid rgba(186, 230, 253, 0.14);
+        background: rgba(255, 255, 255, 0.04);
+        color: rgba(224, 242, 254, 0.8);
+        border-radius: 999px;
+        padding: 4px 11px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+      .navpill:hover,
+      .navpill.active {
+        border-color: var(--sky);
+        background: rgba(56, 189, 248, 0.18);
+        color: #ffffff;
+      }
+      .stage {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: 12px;
+        position: relative;
+      }
+      .touch-tip {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(186, 230, 253, 0.72);
+        background: rgba(8, 18, 28, 0.72);
+        border: 1px solid rgba(56, 189, 248, 0.22);
+        padding: 5px 12px;
+        border-radius: 999px;
+        backdrop-filter: blur(12px);
+        pointer-events: none;
+        white-space: nowrap;
+        z-index: 15;
+      }
+      .scale-wrap {
+        transform-origin: center center;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      /* Chasis iPhone 17 Pro Max / 18 Pro Max (Titanio Natural / Azul Cielo) */
+      .iphone {
+        position: relative;
+        padding: 13px;
+        border-radius: 62px;
+        background: linear-gradient(145deg, #4b5563 0%, #232a34 22%, #11161e 55%, #374151 100%);
+        box-shadow:
+          0 38px 98px rgba(0, 0, 0, 0.8),
+          0 0 42px rgba(56, 189, 248, 0.14),
+          0 0 0 1px rgba(255, 255, 255, 0.2),
+          inset 0 0 0 2px rgba(255, 255, 255, 0.11),
+          inset 0 0 0 4px #06090d;
+      }
+      .side-btn {
+        position: absolute;
+        background: linear-gradient(180deg, #525d6d, #232830);
+        border-radius: 3px;
+        pointer-events: none;
+      }
+      .btn-action { left: -3px; top: 152px; width: 3px; height: 32px; }
+      .btn-vol-up { left: -3px; top: 210px; width: 3px; height: 64px; }
+      .btn-vol-dn { left: -3px; top: 288px; width: 3px; height: 64px; }
+      .btn-power { right: -3px; top: 238px; width: 3px; height: 96px; }
+      .btn-camera { right: -3px; top: 552px; width: 3px; height: 66px; background: linear-gradient(180deg, #64748b, #28313d); }
+
+      .screen {
+        position: relative;
+        width: 440px;
+        height: 956px;
+        border-radius: 50px;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+      }
+      /* Barra de estado iOS + Isla Dinámica real */
+      .ios-status {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 46px;
+        padding: 12px 28px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 35;
+        pointer-events: none;
+        color: #0b1219;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .island {
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 118px;
+        height: 31px;
+        border-radius: 999px;
+        background: #050608;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 11px;
+      }
+      .lens {
+        width: 11px;
+        height: 11px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 35% 35%, #38bdf8 0%, #0e2440 55%, #000 100%);
+        box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.35);
+      }
+      .status-icons {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .viewport-frame {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        background: #ffffff;
+      }
+      .home-bar {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 146px;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(11, 18, 25, 0.45);
+        z-index: 35;
+        pointer-events: none;
+      }
+      /* Indicador visual tipo dedo táctil iPhone */
+      .finger-dot {
+        position: absolute;
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 2px solid rgba(56, 189, 248, 0.9);
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(56, 189, 248, 0.25) 100%);
+        box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35);
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 40;
+        transition: opacity 0.14s ease, transform 0.14s ease;
+      }
+      .finger-dot.active {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="dot"></span>
+          <span class="title">iPhone 17 Pro Max · Media Kit Dubraska Soto</span>
+          <span id="specBadge" class="spec">440 × 956 px · 6.9" OLED</span>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="btn active" data-device="440x956" data-label='440 × 956 px · 6.9" OLED'>17 Pro Max</button>
+          <button type="button" class="btn" data-device="402x874" data-label='402 × 874 px · 6.3" OLED'>18 Pro</button>
+          <button type="button" class="btn" data-device="390x844" data-label='390 × 844 px · Compacto'>Compacto</button>
+          <button type="button" class="btn active" id="touchModeBtn">Toque iPhone: ON</button>
+          <button type="button" class="btn active" data-zoom="auto">Zoom Auto</button>
+          <button type="button" class="btn" data-zoom="0.82">82%</button>
+          <button type="button" class="btn" data-zoom="1">100%</button>
+          <a class="btn" href="./index.html" target="_blank" rel="noopener">↗ Abrir link directo</a>
+        </div>
+      </header>
+
+      <nav class="navstrip" aria-label="Ir a sección">
+        <button type="button" class="navpill active" data-sec="inicio">1. Portada</button>
+        <button type="button" class="navpill" data-sec="quien-soy">2. Quién soy</button>
+        <button type="button" class="navpill" data-sec="mi-contenido">3. Contenido</button>
+        <button type="button" class="navpill" data-sec="mis-marcas">4. Marcas</button>
+        <button type="button" class="navpill" data-sec="mis-medidas">5. Medidas</button>
+        <button type="button" class="navpill" data-sec="polas">✦ Polas</button>
+        <button type="button" class="navpill" data-sec="mis-precios">6. Precios</button>
+        <button type="button" class="navpill" data-sec="mis-contactos">7. Contactos</button>
+      </nav>
+
+      <main class="stage" id="stage">
+        <div class="scale-wrap" id="scaleWrap">
+          <div class="iphone">
+            <span class="side-btn btn-action"></span>
+            <span class="side-btn btn-vol-up"></span>
+            <span class="side-btn btn-vol-dn"></span>
+            <span class="side-btn btn-power"></span>
+            <span class="side-btn btn-camera"></span>
+
+            <div class="screen" id="screen">
+              <div class="ios-status">
+                <span id="veClock">9:41</span>
+                <div class="island"><span class="lens"></span></div>
+                <div class="status-icons">
+                  <span style="font-size:11px;letter-spacing:-0.02em;">5G</span>
+                  <svg width="24" height="12" viewBox="0 0 24 12" fill="none" aria-hidden="true">
+                    <rect x="0.7" y="0.7" width="19.6" height="10.6" rx="3" stroke="#0b1219" stroke-width="1.2" opacity="0.8"/>
+                    <rect x="2.5" y="2.5" width="15.5" height="7" rx="1.6" fill="#0ea5e9"/>
+                    <path d="M21.8 4.2v3.6c.7-.3 1.2-1 1.2-1.8s-.5-1.5-1.2-1.8z" fill="#0b1219" opacity="0.7"/>
+                  </svg>
+                </div>
+              </div>
+
+              <iframe
+                id="siteFrame"
+                class="viewport-frame"
+                src="./index.html"
+                title="Media Kit Interactivo Dubraska Soto en iPhone 17 Pro Max"
+                allow="autoplay; fullscreen"
+              ></iframe>
+
+              <div class="finger-dot" id="fingerDot"></div>
+              <div class="home-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="touch-tip" id="touchTip">
+          Presiona y arrastra sobre la pantalla del iPhone para bajar/subir como en un teléfono real · Toca botones y fotos libremente
+        </div>
+      </main>
+    </div>
+
+    <script>
+      const stage = document.getElementById("stage");
+      const scaleWrap = document.getElementById("scaleWrap");
+      const screenEl = document.getElementById("screen");
+      const specBadge = document.getElementById("specBadge");
+      const frame = document.getElementById("siteFrame");
+      const fingerDot = document.getElementById("fingerDot");
+      const touchModeBtn = document.getElementById("touchModeBtn");
+      let zoomMode = "auto";
+      let devW = 440;
+      let devH = 956;
+      let touchDragMode = true;
+
+      function updateClock() {
+        try {
+          const t = new Date().toLocaleTimeString("es-VE", {
+            timeZone: "America/Caracas",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+          });
+          document.getElementById("veClock").textContent = t.replace(/\s*[ap]\.?\s*m\.?/i, "").trim();
+        } catch {}
+      }
+      updateClock();
+      setInterval(updateClock, 20000);
+
+      function applyScale() {
+        const frameOuterW = devW + 30;
+        const frameOuterH = devH + 34;
+        let s = 1;
+        if (zoomMode === "auto") {
+          const availW = Math.max(260, stage.clientWidth - 28);
+          const availH = Math.max(360, stage.clientHeight - 44);
+          s = Math.min(1, availW / frameOuterW, availH / frameOuterH);
+        } else {
+          s = Number(zoomMode) || 1;
+        }
+        scaleWrap.style.transform = `scale(${s.toFixed(3)})`;
+      }
+      window.addEventListener("resize", applyScale);
+      applyScale();
+
+      // Inyectar interacción real táctil (presionar y arrastrar la pantalla para bajar con inercia iOS,
+      // bloqueando scroll normal de rueda Mac cuando "Toque iPhone: ON" está activo)
+      function attachIframeTouchScroll() {
+        try {
+          const win = frame.contentWindow;
+          const doc = win.document;
+          if (!doc || doc.__iphoneTouchBound) return;
+          doc.__iphoneTouchBound = true;
+
+          // Estilo cursor táctil y ocultar scrollbar de escritorio dentro del iPhone
+          const style = doc.createElement("style");
+          style.textContent = `
+            html, body { scrollbar-width: none !important; -ms-overflow-style: none !important; cursor: grab !important; }
+            html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; width: 0 !important; }
+            img, a, svg { -webkit-user-drag: none !important; user-drag: none !important; }
+            body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+          `;
+          doc.head.appendChild(style);
+
+          // Evitar que el arrastre nativo de imágenes/enlaces del navegador secuestre el scroll táctil
+          doc.addEventListener(
+            "dragstart",
+            (e) => {
+              if (touchDragMode) e.preventDefault();
+            },
+            true
+          );
+
+          let down = false;
+          let dragged = false;
+          let startY = 0;
+          let lastY = 0;
+          let velocity = 0;
+          let rafId = 0;
+          let scrollTarget = null;
+
+          const applyScrollDelta = (delta) => {
+            if (scrollTarget) {
+              scrollTarget.scrollTop += delta;
+            } else {
+              win.scrollBy({ top: delta, left: 0, behavior: "instant" });
+            }
+          };
+
+          const stopMomentum = () => {
+            if (rafId) {
+              win.cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
+          };
+
+          const runMomentum = () => {
+            if (Math.abs(velocity) < 0.4) {
+              rafId = 0;
+              return;
+            }
+            applyScrollDelta(velocity);
+            velocity *= 0.92;
+            rafId = win.requestAnimationFrame(runMomentum);
+          };
+
+          const showFinger = (x, y, on) => {
+            fingerDot.style.left = x + "px";
+            fingerDot.style.top = y + "px";
+            fingerDot.classList.toggle("active", on);
+          };
+
+          // Bloquear scroll normal con rueda de Mac si está activo Modo Toque iPhone
+          win.addEventListener(
+            "wheel",
+            (e) => {
+              if (touchDragMode) {
+                e.preventDefault();
+              }
+            },
+            { passive: false }
+          );
+
+          doc.addEventListener("mousedown", (e) => {
+            if (!touchDragMode || e.button !== 0) return;
+            // Permitir foco normal en inputs OTP/chat y giro 3D de la esfera de marcas sin interferir
+            const target = e.target;
+            const tag = (target && target.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (target && target.closest && target.closest("[data-sphere-drag]")) return;
+            const modalScroller = target && target.closest ? target.closest(".du-scroll") : null;
+            scrollTarget =
+              modalScroller && modalScroller.scrollHeight > modalScroller.clientHeight + 2
+                ? modalScroller
+                : null;
+            stopMomentum();
+            down = true;
+            dragged = false;
+            startY = e.clientY;
+            lastY = e.clientY;
+            velocity = 0;
+            showFinger(e.clientX, e.clientY, true);
+          });
+
+          doc.addEventListener("mousemove", (e) => {
+            if (!down) return;
+            const dy = lastY - e.clientY;
+            if (!dragged && Math.abs(e.clientY - startY) > 4) {
+              dragged = true;
+              doc.body.classList.add("is-dragging");
+            }
+            if (dragged) {
+              e.preventDefault();
+              applyScrollDelta(dy * 1.15);
+              velocity = dy * 1.25;
+            }
+            lastY = e.clientY;
+            showFinger(e.clientX, e.clientY, true);
+          });
+
+          const endDrag = () => {
+            if (!down) return;
+            down = false;
+            doc.body.classList.remove("is-dragging");
+            fingerDot.classList.remove("active");
+            if (dragged && Math.abs(velocity) > 1.2) {
+              rafId = win.requestAnimationFrame(runMomentum);
+            }
+          };
+
+          doc.addEventListener("mouseup", endDrag);
+          window.addEventListener("mouseup", endDrag);
+          win.addEventListener("blur", endDrag);
+
+          // Evitar disparar clics accidentales justo al soltar un arrastre largo
+          doc.addEventListener(
+            "click",
+            (e) => {
+              if (dragged) {
+                e.preventDefault();
+                e.stopPropagation();
+                dragged = false;
+              }
+            },
+            true
+          );
+        } catch {}
+      }
+
+      frame.addEventListener("load", attachIframeTouchScroll);
+
+      touchModeBtn.addEventListener("click", () => {
+        touchDragMode = !touchDragMode;
+        touchModeBtn.textContent = touchDragMode ? "Toque iPhone: ON" : "Toque iPhone: OFF (Scroll Mac)";
+        touchModeBtn.classList.toggle("active", touchDragMode);
+        document.getElementById("touchTip").textContent = touchDragMode
+          ? "Presiona y arrastra sobre la pantalla del iPhone para bajar/subir como en un teléfono real · Toca botones y fotos libremente"
+          : "Modo Scroll Mac habilitado · También puedes cambiar a Toque iPhone arriba";
+      });
+
+      document.querySelectorAll("[data-device]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-device]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const [w, h] = btn.dataset.device.split("x").map(Number);
+          devW = w;
+          devH = h;
+          screenEl.style.width = w + "px";
+          screenEl.style.height = h + "px";
+          specBadge.textContent = btn.dataset.label;
+          applyScale();
+        });
+      });
+
+      document.querySelectorAll("[data-zoom]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-zoom]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          zoomMode = btn.dataset.zoom;
+          applyScale();
+        });
+      });
+
+      document.querySelectorAll("[data-sec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-sec]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const id = btn.dataset.sec;
+          try {
+            const win = frame.contentWindow;
+            if (id === "polas") {
+              win.location.hash = "#/polas";
+              return;
+            }
+            if (win.location.hash && win.location.hash.startsWith("#/")) {
+              win.location.hash = "";
+              setTimeout(() => {
+                if (id === "inicio") win.scrollTo({ top: 0, behavior: "smooth" });
+                else win.document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+              }, 120);
+              return;
+            }
+            if (id === "inicio") win.scrollTo({ top: 0, behavior: "smooth" });
+            else win.document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+          } catch {
+            frame.src = "./index.html#" + id;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

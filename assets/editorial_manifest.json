@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "rawIdx": 83,
+    "src": "assets/portfolio/ed_01.jpg",
+    "label": "Alta Moda · Couture Azul",
+    "category": "Alta Moda",
+    "w": 810,
+    "h": 1440
+  },
+  {
+    "id": 2,
+    "rawIdx": 84,
+    "src": "assets/portfolio/ed_02.jpg",
+    "label": "Editorial Blanco · Gala",
+    "category": "Alta Moda",
+    "w": 1080,
+    "h": 1440
+  },
+  {
+    "id": 3,
+    "rawIdx": 71,
+    "src": "assets/portfolio/ed_03.jpg",
+    "label": "Vestido Rojo · Editorial",
+    "category": "Alta Moda",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 4,
+    "rawIdx": 69,
+    "src": "assets/portfolio/ed_04.jpg",
+    "label": "Silueta Roja · Estudio",
+    "category": "Alta Moda",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 5,
+    "rawIdx": 82,
+    "src": "assets/portfolio/ed_05.jpg",
+    "label": "Corset Couture · Estudio",
+    "category": "Alta Moda",
+    "w": 810,
+    "h": 1440
+  },
+  {
+    "id": 6,
+    "rawIdx": 73,
+    "src": "assets/portfolio/ed_06.jpg",
+    "label": "Guantes de Ópera · Glam",
+    "category": "Editorial",
+    "w": 1080,
+    "h": 1440
+  },
+  {
+    "id": 7,
+    "rawIdx": 75,
+    "src": "assets/portfolio/ed_07.jpg",
+    "label": "Noche & Elegancia",
+    "category": "Editorial",
+    "w": 1080,
+    "h": 1440
+  },
+  {
+    "id": 8,
+    "rawIdx": 72,
+    "src": "assets/portfolio/ed_08.jpg",
+    "label": "Beauty Close-Up · Glam",
+    "category": "Belleza",
+    "w": 1080,
+    "h": 1440
+  },
+  {
+    "id": 9,
+    "rawIdx": 41,
+    "src": "assets/portfolio/ed_09.jpg",
+    "label": "Retrato Beauty · Luz Cálida",
+    "category": "Belleza",
+    "w": 1028,
+    "h": 1440
+  },
+  {
+    "id": 10,
+    "rawIdx": 48,
+    "src": "assets/portfolio/ed_10.jpg",
+    "label": "Estudio Clean Beauty",
+    "category": "Belleza",
+    "w": 953,
+    "h": 1440
+  },
+  {
+    "id": 11,
+    "rawIdx": 49,
+    "src": "assets/portfolio/ed_11.jpg",
+    "label": "Glow Natural · Close-Up",
+    "category": "Belleza",
+    "w": 1079,
+    "h": 1440
+  },
+  {
+    "id": 12,
+    "rawIdx": 78,
+    "src": "assets/portfolio/ed_12.jpg",
+    "label": "Editorial Floral · Primavera",
+    "category": "Belleza",
+    "w": 848,
+    "h": 1280
+  },
+  {
+    "id": 13,
+    "rawIdx": 81,
+    "src": "assets/portfolio/ed_13.jpg",
+    "label": "Beauty Floral · Horizontal",
+    "category": "Belleza",
+    "w": 1280,
+    "h": 848
+  },
+  {
+    "id": 14,
+    "rawIdx": 38,
+    "src": "assets/portfolio/ed_14.jpg",
+    "label": "Campaña Relojería · Mulco",
+    "category": "Campañas",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 15,
+    "rawIdx": 39,
+    "src": "assets/portfolio/ed_15.jpg",
+    "label": "Detalle Relojería · Mulco",
+    "category": "Campañas",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 16,
+    "rawIdx": 79,
+    "src": "assets/portfolio/ed_16.jpg",
+    "label": "Campaña Relojería · Negro",
+    "category": "Campañas",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 17,
+    "rawIdx": 1,
+    "src": "assets/portfolio/ed_17.jpg",
+    "label": "Campaña Óptica · Lentes",
+    "category": "Campañas",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 18,
+    "rawIdx": 29,
+    "src": "assets/portfolio/ed_18.jpg",
+    "label": "Editorial Eyewear · Rosa",
+    "category": "Campañas",
+    "w": 1079,
+    "h": 1440
+  },
+  {
+    "id": 19,
+    "rawIdx": 44,
+    "src": "assets/portfolio/ed_19.jpg",
+    "label": "Campaña Fragancia · Inspired",
+    "category": "Campañas",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 20,
+    "rawIdx": 50,
+    "src": "assets/portfolio/ed_20.jpg",
+    "label": "Perfumería · Studio Dark",
+    "category": "Campañas",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 21,
+    "rawIdx": 52,
+    "src": "assets/portfolio/ed_21.jpg",
+    "label": "Campaña Perfume · Elegancia",
+    "category": "Campañas",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 22,
+    "rawIdx": 55,
+    "src": "assets/portfolio/ed_22.jpg",
+    "label": "Campaña Accesorios · Camel",
+    "category": "Campañas",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 23,
+    "rawIdx": 56,
+    "src": "assets/portfolio/ed_23.jpg",
+    "label": "Campaña Bolsos · Pastel",
+    "category": "Campañas",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 24,
+    "rawIdx": 35,
+    "src": "assets/portfolio/ed_24.jpg",
+    "label": "Editorial Red · Actitud",
+    "category": "Editorial",
+    "w": 1028,
+    "h": 1440
+  },
+  {
+    "id": 25,
+    "rawIdx": 33,
+    "src": "assets/portfolio/ed_25.jpg",
+    "label": "Full Look · Fondo Rojo",
+    "category": "Editorial",
+    "w": 1028,
+    "h": 1440
+  },
+  {
+    "id": 26,
+    "rawIdx": 26,
+    "src": "assets/portfolio/ed_26.jpg",
+    "label": "Swimwear & Resort · Noche",
+    "category": "Resort",
+    "w": 1028,
+    "h": 1440
+  },
+  {
+    "id": 27,
+    "rawIdx": 27,
+    "src": "assets/portfolio/ed_27.jpg",
+    "label": "Resort Beauty · Piscina",
+    "category": "Resort",
+    "w": 1028,
+    "h": 1440
+  },
+  {
+    "id": 28,
+    "rawIdx": 66,
+    "src": "assets/portfolio/ed_28.jpg",
+    "label": "Denim Editorial · Estudio",
+    "category": "Editorial",
+    "w": 1028,
+    "h": 1440
+  },
+  {
+    "id": 29,
+    "rawIdx": 45,
+    "src": "assets/portfolio/ed_29.jpg",
+    "label": "Streetwear · Campaña Urbana",
+    "category": "Campañas",
+    "w": 960,
+    "h": 1440
+  },
+  {
+    "id": 30,
+    "rawIdx": 10,
+    "src": "assets/portfolio/ed_30.jpg",
+    "label": "Lifestyle · Editorial Casa",
+    "category": "Editorial",
+    "w": 960,
+    "h": 1440
+  }
+]
