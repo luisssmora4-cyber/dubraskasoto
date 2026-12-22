@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { COPY, type Lang } from "@/data/dubraska";
 import { TypewriterText } from "@/components/ui/TypewriterText";
 import { CountUpNumber } from "@/components/ui/CountUpNumber";
@@ -6,88 +6,129 @@ import { asset } from "@/lib/utils";
 
 interface CoverProps {
   lang: Lang;
+  onOpenPhoto: (src: string, alt?: string) => void;
 }
 
 /**
  * Portada (`#inicio`):
- * Fiel a strip_01 de MEDIA KIT DUBRASKA SOTO.pdf:
- * - Fondo blanco editorial que funde suavemente hacia el azul cielo de ¿Quién soy?.
- * - Tipografía monumental MEDIA / KIT 27 detrás del recorte limpio extraído del PSB.
- * - Texto inferior escrito estilo typewriter + número 27 animado desde 0.
+ * - Inicia con la foto de Dubraska GRANDE y centrada SIN texto detrás (clean hero).
+ * - Al deslizar ligeramente hacia abajo (0 -> 185 px), la foto vuelve suavemente a su tamaño
+ *   normal mientras aparece detrás "MEDIA / KIT 27" y el subtítulo editorial inferior.
+ * - Degradado blanco -> azul cielo (#DCEFFF) 100% continuo sin ningún corte (fiel a strip_01.pdf),
+ *   fundiéndose directamente con ¿Quién soy?.
+ * - Al tocar la foto se abre completa sin info ni marco.
  */
-export function Cover({ lang }: CoverProps) {
+export function Cover({ lang, onOpenPhoto }: CoverProps) {
   const t = COPY[lang];
+  const [progress, setProgress] = useState(0);
+  const [textTriggered, setTextTriggered] = useState(false);
+
+  useEffect(() => {
+    const update = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      const p = Math.max(0, Math.min(1, y / 185));
+      setProgress(p);
+      if (p > 0.22) setTextTriggered(true);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  // Curva suave ease-out
+  const eased = 1 - Math.pow(1 - progress, 2.2);
+  const photoScale = 1.24 - eased * 0.24; // 1.24 (grande inicial) -> 1.0 (normal PDF)
+  const photoY = (1 - eased) * 26;
+  const textOpacity = Math.max(0, Math.min(1, (progress - 0.08) / 0.62));
+  const textScale = 0.93 + eased * 0.07;
 
   return (
     <section
       id="inicio"
       aria-label="Portada Media Kit Dubraska Soto 2027"
-      className="relative flex min-h-[700px] w-full flex-col justify-between overflow-hidden pt-20 pb-6"
+      className="relative h-[860px] w-full"
       style={{
         background:
-          "linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 64%, #EAF6FF 86%, #DCEFFF 100%)",
+          "linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 34%, #EAF6FF 54%, #DCEFFF 68%, #DCEFFF 100%)",
       }}
     >
-      {/* Capa tipográfica gigante MEDIA / KIT 27 detrás de Dubraska */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[104px] z-10 flex flex-col px-3 select-none"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="flex w-full items-center justify-between text-[112px] font-semibold leading-[0.84] tracking-[-0.045em] text-[#E6E9ED]"
-        >
-          <span>M</span>
-          <span>E</span>
-          <span>D</span>
-          <span>I</span>
-          <span>A</span>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.78, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-2 flex w-full items-baseline justify-between text-[112px] font-semibold leading-[0.84] tracking-[-0.045em] text-[#E6E9ED]"
-        >
-          <span className="tracking-[-0.05em]">KIT</span>
-          <CountUpNumber target={27} start durationMs={1250} className="font-semibold text-[#E6E9ED]" />
-        </motion.div>
-      </div>
-
-      {/* Recorte limpio de Dubraska extraído directamente del PSB original */}
-      <motion.div
-        initial={{ opacity: 0, y: 20, scale: 1.02 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.85, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 mx-auto mt-10 flex w-full justify-center"
-      >
-        <img
-          src={asset("assets/psb/cover_cutout.webp")}
-          alt="Dubraska Soto — Portada Media Kit 2027"
-          draggable={false}
-          className="w-[82%] max-w-[356px] object-contain drop-shadow-[0_14px_30px_rgba(11,18,25,0.08)]"
-        />
-
-        {/* Fundido suave azul cielo en la base del recorte exacto al PDF */}
+      {/* Escenario sticky: al deslizar un poco se revela MEDIA KIT 27 detrás y la foto vuelve a normal */}
+      <div className="sticky top-0 flex h-[675px] w-full flex-col justify-end overflow-hidden pt-16">
+        {/* Capa tipográfica gigante MEDIA / KIT 27 detrás de Dubraska (oculta al inicio, emerge al deslizar) */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-44"
+          className="pointer-events-none absolute inset-x-0 top-[92px] z-10 flex flex-col px-3 select-none will-change-transform"
+          style={{
+            opacity: textOpacity,
+            transform: `scale(${textScale.toFixed(3)}) translate3d(0, ${((1 - eased) * 16).toFixed(1)}px, 0)`,
+            transition: "opacity 120ms linear",
+          }}
+        >
+          <div className="flex w-full items-center justify-between text-[110px] font-semibold leading-[0.84] tracking-[-0.045em] text-[#E4E8EE]">
+            <span>M</span>
+            <span>E</span>
+            <span>D</span>
+            <span>I</span>
+            <span>A</span>
+          </div>
+
+          <div className="mt-2 flex w-full items-baseline justify-between text-[110px] font-semibold leading-[0.84] tracking-[-0.045em] text-[#E4E8EE]">
+            <span className="tracking-[-0.05em]">KIT</span>
+            <CountUpNumber
+              target={27}
+              start={textTriggered}
+              durationMs={1050}
+              className="font-semibold text-[#E4E8EE]"
+            />
+          </div>
+        </div>
+
+        {/* Fotografía centrada de Dubraska con fundido inferior integrado (cero corte contra el azul) */}
+        <div
+          className="relative z-20 mx-auto flex w-full justify-center will-change-transform"
+          style={{
+            transform: `translate3d(0, ${photoY.toFixed(1)}px, 0) scale(${photoScale.toFixed(3)})`,
+            transformOrigin: "50% 42%",
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => onOpenPhoto("assets/psb/cover_full.jpg", "Dubraska Soto")}
+            aria-label="Ver foto de portada completa"
+            className="flex w-full cursor-pointer justify-center border-0 bg-transparent p-0 focus:outline-none"
+          >
+            <img
+              src={asset("assets/psb/cover_cutout.webp")}
+              alt="Dubraska Soto — Portada Media Kit 2027"
+              draggable={false}
+              className="w-[96%] max-w-[430px] object-contain"
+            />
+          </button>
+        </div>
+
+        {/* Degradado continuo inferior hacia #DCEFFF (idéntico al fondo externo: cero línea) */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-25 h-44"
           style={{
             background:
-              "linear-gradient(180deg, rgba(220,239,255,0) 0%, rgba(220,239,255,0.68) 54%, #DCEFFF 100%)",
+              "linear-gradient(180deg, rgba(220,239,255,0) 0%, rgba(220,239,255,0.62) 55%, #DCEFFF 100%)",
           }}
         />
 
-        {/* Etiqueta editorial centrada sobre el fundido inferior */}
-        <div className="absolute inset-x-4 bottom-8 z-30 text-center">
+        {/* Subtítulo editorial centrado sobre el fundido (aparece al deslizar, sin tocar ¿Quién soy?) */}
+        <div
+          className="pointer-events-none absolute inset-x-4 bottom-14 z-30 text-center"
+          style={{
+            opacity: textOpacity,
+            transform: `translate3d(0, ${((1 - eased) * 10).toFixed(1)}px, 0)`,
+          }}
+        >
           <TypewriterText
             key={`cover-${lang}`}
-            start
-            speed={20}
-            delayMs={260}
+            start={textTriggered}
+            speed={12}
+            delayMs={80}
             segments={[
               { text: `${t.coverLine1}\n`, bold: true },
               { text: t.coverLine2, bold: false },
@@ -97,7 +138,7 @@ export function Cover({ lang }: CoverProps) {
             className="text-[11.5px] leading-[1.45]"
           />
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

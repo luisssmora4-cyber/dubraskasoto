@@ -5,17 +5,17 @@ import { useInView } from "@/hooks/useInView";
 
 interface ContentSectionProps {
   lang: Lang;
+  onOpenPhoto: (src: string, alt?: string) => void;
 }
 
 /**
  * 2 · ¿Mi contenido? (`#mi-contenido`):
- * - Palabra gigante rosado claro "CONTENIDO" moviéndose continuamente de derecha a izquierda
- *   detrás del título (fiel a strip_03).
- * - CardHandGallery (ruixen.ui/card-hand-gallery) con foto principal más grande que al tocarse
- *   se agranda un poco más y muestra el detalle completo + abanico de las 6 categorías reales.
+ * - Palabra gigante rosado claro "CONTENIDO" deslizándose de derecha a izquierda detrás del título.
+ * - Título negro puro editorial fiel al PDF (sin destello azul).
+ * - CardHandGallery (ruixen.ui/card-hand-gallery adaptado a teléfono) sin botón "Dale clic".
  */
-export function ContentSection({ lang }: ContentSectionProps) {
-  const [ref, seen] = useInView<HTMLElement>(0.14);
+export function ContentSection({ lang, onOpenPhoto }: ContentSectionProps) {
+  const [ref, seen] = useInView<HTMLElement>(0.12);
   const t = COPY[lang];
   const word = t.contentMarqueeWord;
 
@@ -24,12 +24,12 @@ export function ContentSection({ lang }: ContentSectionProps) {
       ref={ref}
       id="mi-contenido"
       aria-label={lang === "es" ? "Mi contenido" : "My content"}
-      className="relative z-10 w-full overflow-hidden bg-white pb-14 pt-12"
+      className="relative z-10 w-full overflow-hidden bg-white pb-12 pt-10"
     >
       {/* Palabra CONTENIDO en rosado claro gigante moviéndose de derecha a izquierda */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-5 z-0 overflow-hidden select-none"
+        className="pointer-events-none absolute inset-x-0 top-4 z-0 overflow-hidden select-none"
       >
         <div className="marquee-word-rtl flex items-center gap-10 text-[122px] font-light leading-none tracking-[0.02em] text-[#FADCF0]">
           <span>{word}</span>
@@ -39,7 +39,7 @@ export function ContentSection({ lang }: ContentSectionProps) {
         </div>
       </div>
 
-      {/* Título principal encima del marquee rosado */}
+      {/* Título principal negro puro encima del marquee rosado */}
       <div className="relative z-10 px-4 pt-3">
         <TitleTypeReveal
           lightText={t.contentTitleLight}
@@ -50,8 +50,8 @@ export function ContentSection({ lang }: ContentSectionProps) {
       </div>
 
       {/* Galería Card Hand Gallery interactiva */}
-      <div className="relative z-10 mt-3 px-2">
-        <CardHandGallery lang={lang} seen={seen} />
+      <div className="relative z-10 mt-2 px-2">
+        <CardHandGallery lang={lang} seen={seen} onOpenPhoto={onOpenPhoto} />
       </div>
     </section>
   );

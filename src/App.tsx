@@ -3,6 +3,7 @@ import { Smartphone } from "lucide-react";
 import { type Lang } from "@/data/dubraska";
 import { SkyLiquidNavbar } from "@/components/ui/SkyLiquidNavbar";
 import { DuAssistant } from "@/components/ui/DuAssistant";
+import { PurePhotoLightbox } from "@/components/ui/PurePhotoLightbox";
 import { Cover } from "@/components/sections/Cover";
 import { About } from "@/components/sections/About";
 import { ContentSection } from "@/components/sections/ContentSection";
@@ -38,6 +39,7 @@ export default function App() {
   });
   const [moreOpen, setMoreOpen] = useState(false);
   const [portfolioOpen, setPortfolioOpen] = useState(false);
+  const [purePhoto, setPurePhoto] = useState<{ src: string; alt?: string } | null>(null);
 
   const isInIframe = typeof window !== "undefined" && window.self !== window.top;
 
@@ -81,6 +83,7 @@ export default function App() {
     }
   };
 
+  const openPurePhoto = (src: string, alt?: string) => setPurePhoto({ src, alt });
   const toggleLang = () => setLang((l) => (l === "es" ? "en" : "es"));
 
   // Ruta dedicada: Página externa bloqueada de Tarifas
@@ -132,16 +135,25 @@ export default function App() {
         />
 
         <main>
-          <Cover lang={lang} />
+          <Cover lang={lang} onOpenPhoto={openPurePhoto} />
           <About
             lang={lang}
             onOpenMore={() => setMoreOpen(true)}
             onOpenPortfolio={() => setPortfolioOpen(true)}
+            onOpenPhoto={openPurePhoto}
           />
-          <ContentSection lang={lang} />
-          <BrandsSection lang={lang} />
-          <MeasurementsSection lang={lang} onOpenPolas={() => navigate("polas")} />
-          <PricingGateSection lang={lang} onUnlockPricing={handleUnlockPricing} />
+          <ContentSection lang={lang} onOpenPhoto={openPurePhoto} />
+          <BrandsSection lang={lang} onOpenPhoto={openPurePhoto} />
+          <MeasurementsSection
+            lang={lang}
+            onOpenPolas={() => navigate("polas")}
+            onOpenPhoto={openPurePhoto}
+          />
+          <PricingGateSection
+            lang={lang}
+            onUnlockPricing={handleUnlockPricing}
+            onOpenPhoto={openPurePhoto}
+          />
           <ContactsSection lang={lang} />
         </main>
 
@@ -157,12 +169,20 @@ export default function App() {
         lang={lang}
         onClose={() => setMoreOpen(false)}
         onOpenPortfolio={() => setPortfolioOpen(true)}
+        onOpenPhoto={openPurePhoto}
       />
 
       <PortfolioModal
         open={portfolioOpen}
         lang={lang}
         onClose={() => setPortfolioOpen(false)}
+      />
+
+      {/* Lightbox global de fotografía pura sin marco ni texto */}
+      <PurePhotoLightbox
+        src={purePhoto?.src ?? null}
+        alt={purePhoto?.alt}
+        onClose={() => setPurePhoto(null)}
       />
     </div>
   );

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
+import { ArrowLeft, ZoomIn } from "lucide-react";
 import { COPY, PORTFOLIO_EDITORIAL, type Lang } from "@/data/dubraska";
+import { PurePhotoLightbox } from "@/components/ui/PurePhotoLightbox";
 import { asset } from "@/lib/utils";
 
 interface PortfolioModalProps {
@@ -142,66 +143,14 @@ export function PortfolioModal({ open, lang, onClose }: PortfolioModalProps) {
             </div>
           </motion.div>
 
-          {/* Lightbox 4K */}
-          <AnimatePresence>
-            {active && lbIdx !== null && (
-              <motion.div
-                key="ed-lb"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLbIdx(null);
-                }}
-                className="fixed inset-0 z-[105] flex items-center justify-center bg-black/94 p-4 backdrop-blur-md"
-              >
-                <button
-                  type="button"
-                  aria-label="Anterior"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setLbIdx((lbIdx - 1 + items.length) % items.length);
-                  }}
-                  className="absolute left-3 top-1/2 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/14 text-white"
-                >
-                  <ChevronLeft className="size-5" />
-                </button>
-                <div onClick={(e) => e.stopPropagation()} className="flex max-h-[86svh] max-w-[90vw] flex-col items-center">
-                  <img
-                    src={asset(active.src)}
-                    alt={lang === "es" ? active.labelEs : active.labelEn}
-                    className="max-h-[78svh] w-auto rounded-2xl border border-white/20 object-contain"
-                  />
-                  <span className="mt-3 text-xs font-medium text-[#BAE6FD]">
-                    {lang === "es" ? active.labelEs : active.labelEn} · {lbIdx + 1}/{items.length}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  aria-label="Siguiente"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setLbIdx((lbIdx + 1) % items.length);
-                  }}
-                  className="absolute right-3 top-1/2 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/14 text-white"
-                >
-                  <ChevronRight className="size-5" />
-                </button>
-                <button
-                  type="button"
-                  aria-label={t.close}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setLbIdx(null);
-                  }}
-                  className="absolute right-4 top-12 grid size-9 cursor-pointer place-items-center rounded-full bg-white/14 text-white"
-                >
-                  <X className="size-4.5" />
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {/* Lightbox puro 4K sin info ni marco */}
+          <PurePhotoLightbox
+            src={active ? active.src : null}
+            alt={active ? (lang === "es" ? active.labelEs : active.labelEn) : "Dubraska Soto"}
+            onClose={() => setLbIdx(null)}
+            onPrev={lbIdx !== null ? () => setLbIdx((lbIdx - 1 + items.length) % items.length) : undefined}
+            onNext={lbIdx !== null ? () => setLbIdx((lbIdx + 1) % items.length) : undefined}
+          />
         </motion.div>
       )}
     </AnimatePresence>,

@@ -473,9 +473,11 @@
 
           doc.addEventListener("mousedown", (e) => {
             if (!touchDragMode || e.button !== 0) return;
-            // Permitir foco normal en inputs OTP o chat sin interferir
-            const tag = (e.target && e.target.tagName) || "";
+            // Permitir foco normal en inputs OTP/chat y giro 3D de la esfera de marcas sin interferir
+            const target = e.target;
+            const tag = (target && target.tagName) || "";
             if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (target && target.closest && target.closest("[data-sphere-drag]")) return;
             stopMomentum();
             down = true;
             dragged = false;

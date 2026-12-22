@@ -1,135 +1,147 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { Expand, Sparkles } from "lucide-react";
 import { CONTENT_ITEMS, COPY, type Lang } from "@/data/dubraska";
-import { LiquidMetalButton } from "@/components/ui/LiquidMetalButton";
 import { TypewriterText } from "@/components/ui/TypewriterText";
 import { asset } from "@/lib/utils";
 
 interface CardHandGalleryProps {
   lang: Lang;
   seen: boolean;
+  onOpenPhoto: (src: string, alt?: string) => void;
 }
 
 /**
- * Card Hand Gallery (inspirado en 21st.dev · ruixen.ui/card-hand-gallery):
- * - Foto principal más grande arriba (fiel al diseño del PDF).
- * - Al tocar la foto principal, se agranda suavemente un poco más y muestra/enfoca toda la info dentro.
- * - Debajo, el abanico interactivo de cartas reales de Dubraska (6 áreas reales de contenido)
- *   + botón Liquid Metal "Dale clic" para avanzar o expandir detalle.
+ * Card Hand Gallery (ruixen.ui/card-hand-gallery adaptado a móvil y fiel a strip_03.pdf):
+ * - Foto protagonista grande al frente con máximo protagonismo.
+ * - Por defecto muestra SOLO el título; al presionar la foto aparece la información completa.
+ * - Abanico amplio detrás/debajo para cambiar entre las 6 categorías con movimiento de mano de cartas.
+ * - Sin botón "Dale clic": solo el texto pequeño de indicación abajo.
  */
-export function CardHandGallery({ lang, seen }: CardHandGalleryProps) {
+export function CardHandGallery({ lang, seen, onOpenPhoto }: CardHandGalleryProps) {
   const [activeIdx, setActiveIdx] = useState(0);
-  const [expanded, setExpanded] = useState(false);
+  const [showInfo, setShowInfo] = useState(false);
 
   const current = CONTENT_ITEMS[activeIdx];
   const currentCopy = current[lang];
   const t = COPY[lang];
 
-  const handleSelect = (idx: number) => {
+  const handleSelectCard = (idx: number) => {
     if (idx === activeIdx) {
-      setExpanded((v) => !v);
+      setShowInfo((v) => !v);
     } else {
       setActiveIdx(idx);
-      setExpanded(true);
+      setShowInfo(false);
     }
-  };
-
-  const handleNext = () => {
-    setActiveIdx((i) => (i + 1) % CONTENT_ITEMS.length);
-    setExpanded(true);
   };
 
   return (
     <div className="relative flex w-full flex-col items-center">
-      {/* Contador 1/6 .. 6/6 fiel al PDF */}
-      <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-0.5 text-[12px] font-semibold tracking-[0.12em] text-[#0B1219]/65 shadow-xs backdrop-blur-sm">
-        <span className="tabular-nums text-[#0284C7]">{activeIdx + 1}</span>
+      {/* Contador 1/6 fiel a strip_03 */}
+      <div className="mb-2.5 text-[12px] font-medium tracking-[0.06em] text-[#0B1219]/48">
+        <span className="tabular-nums font-semibold text-[#0B1219]/75">{activeIdx + 1}</span>
         <span>/</span>
         <span className="tabular-nums">{CONTENT_ITEMS.length}</span>
       </div>
 
-      {/* Tarjeta principal más grande: al tocarla se agranda un poco más y despliega la info completa */}
-      <motion.div
-        layout
-        onClick={() => setExpanded((v) => !v)}
-        animate={{
-          scale: expanded ? 1.045 : 1,
-          y: expanded ? -4 : 0,
-        }}
-        transition={{ type: "spring", stiffness: 320, damping: 26 }}
-        className={`relative z-20 w-[84%] max-w-[348px] cursor-pointer overflow-hidden rounded-[28px] border-2 bg-[#11151C] transition-shadow duration-300 ${
-          expanded
-            ? "border-[#38BDF8] shadow-[0_24px_56px_rgba(14,165,233,0.34),0_8px_22px_rgba(0,0,0,0.28)]"
-            : "border-white/90 shadow-[0_18px_44px_rgba(11,18,25,0.22)]"
-        }`}
-      >
-        <div className="relative aspect-[3/4.05] w-full overflow-hidden">
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={current.id}
-              src={asset(current.image)}
-              alt={`${currentCopy.title} — Dubraska Soto`}
-              initial={{ opacity: 0.25, scale: 1.06 }}
-              animate={{ opacity: 1, scale: expanded ? 1.04 : 1 }}
-              exit={{ opacity: 0.2 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              style={{ objectPosition: current.objectPosition ?? "50% 18%" }}
-              className="h-full w-full object-cover"
-              draggable={false}
-            />
-          </AnimatePresence>
-
-          {/* Indicador superior táctil */}
-          <div className="absolute right-3 top-3 z-20 inline-flex items-center gap-1 rounded-full border border-white/40 bg-black/42 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-md">
-            <Sparkles className="size-3 text-[#7DD3FC]" />
-            <span>{expanded ? (lang === "es" ? "Abierto" : "Expanded") : (lang === "es" ? "Tocar" : "Tap")}</span>
-          </div>
-
-          {/* Degradado inferior editorial + información dentro de la foto */}
-          <div
-            className={`absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end px-4 pb-5 pt-20 text-center text-white transition-all duration-300 ${
-              expanded
-                ? "bg-gradient-to-t from-black/92 via-black/72 to-transparent"
-                : "bg-gradient-to-t from-black/84 via-black/48 to-transparent"
-            }`}
-          >
-            <h3 className="m-0 text-[20px] font-light leading-[1.12] tracking-[-0.02em] text-white drop-shadow-sm">
-              {currentCopy.title.split(" ").slice(0, -1).join(" ")}{" "}
-              <strong className="font-bold">{currentCopy.title.split(" ").slice(-1)[0]}</strong>
-            </h3>
-
-            <motion.div
-              initial={false}
-              animate={{
-                maxHeight: expanded ? 220 : 62,
-                opacity: expanded ? 1 : 0.9,
-              }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-2 overflow-hidden"
-            >
-              <TypewriterText
-                key={`${current.id}-${lang}`}
-                start={seen}
-                speed={10}
-                delayMs={40}
-                segments={[{ text: currentCopy.description }]}
-                className="text-[11.5px] leading-[1.42] text-white/92"
+      {/* Escenario Card Hand Gallery: foto protagonista grande al frente + abanico amplio detrás */}
+      <div className="relative flex w-full flex-col items-center pb-14">
+        {/* Foto principal con máximo protagonismo */}
+        <motion.div
+          layout
+          onClick={() => setShowInfo((v) => !v)}
+          animate={{
+            scale: showInfo ? 1.03 : 1,
+            y: showInfo ? -4 : 0,
+          }}
+          transition={{ type: "spring", stiffness: 320, damping: 26 }}
+          className={`relative z-30 w-[86%] max-w-[366px] cursor-pointer overflow-hidden rounded-[26px] border-2 bg-[#11151C] transition-shadow duration-300 ${
+            showInfo
+              ? "border-[#38BDF8] shadow-[0_26px_60px_rgba(14,165,233,0.32),0_10px_24px_rgba(0,0,0,0.28)]"
+              : "border-white shadow-[0_20px_48px_rgba(11,18,25,0.22)]"
+          }`}
+        >
+          <div className="relative aspect-[3/4.2] w-full overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={current.id}
+                src={asset(current.image)}
+                alt={`${currentCopy.title} — Dubraska Soto`}
+                initial={{ opacity: 0.25, scale: 1.06, y: 12 }}
+                animate={{ opacity: 1, scale: showInfo ? 1.04 : 1, y: 0 }}
+                exit={{ opacity: 0.15, scale: 0.96 }}
+                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                style={{ objectPosition: current.objectPosition ?? "50% 18%" }}
+                className="h-full w-full object-cover"
+                draggable={false}
               />
-            </motion.div>
-          </div>
-        </div>
-      </motion.div>
+            </AnimatePresence>
 
-      {/* Abanico de cartas estilo Card Hand Gallery (ruixen.ui/card-hand-gallery) */}
-      <div className="relative z-10 -mt-7 flex w-full items-end justify-center px-2 pt-3 pb-2">
-        <div className="relative flex h-[132px] w-full max-w-[396px] items-end justify-center">
+            {/* Botón discreto esquina superior izquierda para abrir foto pura sin texto */}
+            <button
+              type="button"
+              aria-label={lang === "es" ? "Ver foto completa" : "View full photo"}
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenPhoto(current.image, currentCopy.title);
+              }}
+              className="absolute left-3 top-3 z-20 grid size-8 cursor-pointer place-items-center rounded-full border border-white/40 bg-black/38 text-white backdrop-blur-md transition hover:bg-black/65"
+            >
+              <Expand className="size-3.5" />
+            </button>
+
+            {/* Indicador táctil sutil arriba a la derecha */}
+            <div className="pointer-events-none absolute right-3 top-3 z-20 inline-flex items-center gap-1 rounded-full border border-white/40 bg-black/38 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-md">
+              <Sparkles className="size-3 text-[#7DD3FC]" />
+              <span>{showInfo ? (lang === "es" ? "Info" : "Info") : (lang === "es" ? "Tocar" : "Tap")}</span>
+            </div>
+
+            {/* Por defecto SOLO título; al presionar la foto aparece la información */}
+            <div
+              className={`absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end px-4 pb-5 pt-20 text-center text-white transition-all duration-300 ${
+                showInfo
+                  ? "bg-gradient-to-t from-black/92 via-black/74 to-transparent"
+                  : "bg-gradient-to-t from-black/78 via-black/30 to-transparent"
+              }`}
+            >
+              <h3 className="m-0 text-[21px] font-light leading-[1.12] tracking-[-0.02em] text-white drop-shadow-sm">
+                {currentCopy.title.split(" ").slice(0, -1).join(" ")}{" "}
+                <strong className="font-bold">{currentCopy.title.split(" ").slice(-1)[0]}</strong>
+              </h3>
+
+              <AnimatePresence initial={false}>
+                {showInfo && (
+                  <motion.div
+                    key={`info-${current.id}-${lang}`}
+                    initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                    animate={{ opacity: 1, height: "auto", marginTop: 8 }}
+                    exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <TypewriterText
+                      key={`tw-${current.id}-${lang}`}
+                      start={seen && showInfo}
+                      speed={4}
+                      delayMs={20}
+                      segments={[{ text: currentCopy.description }]}
+                      className="text-[11.8px] leading-[1.44] text-white/94"
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Abanico amplio estilo ruixen.ui/card-hand-gallery asomando por debajo y a los lados */}
+        <div className="relative z-20 -mt-12 flex h-[112px] w-full max-w-[420px] items-end justify-center">
           {CONTENT_ITEMS.map((item, idx) => {
             const center = (CONTENT_ITEMS.length - 1) / 2;
             const offset = idx - center;
-            const angle = offset * 8.5;
-            const translateX = offset * 52;
-            const translateY = Math.abs(offset) * 7.5;
+            const angle = offset * 10.5;
+            const translateX = offset * 56;
+            const translateY = Math.abs(offset) * 9;
             const isAct = idx === activeIdx;
 
             return (
@@ -137,19 +149,19 @@ export function CardHandGallery({ lang, seen }: CardHandGalleryProps) {
                 key={item.id}
                 type="button"
                 aria-label={item[lang].title}
-                onClick={() => handleSelect(idx)}
+                onClick={() => handleSelectCard(idx)}
                 animate={{
                   rotate: angle,
                   x: translateX,
-                  y: isAct ? translateY - 16 : translateY,
-                  scale: isAct ? 1.1 : 0.96,
+                  y: isAct ? translateY - 12 : translateY,
+                  scale: isAct ? 1.08 : 0.96,
                 }}
-                whileHover={{ y: translateY - 18, scale: 1.08 }}
+                whileHover={{ y: translateY - 22, scale: 1.1, rotate: angle * 0.5 }}
                 whileTap={{ scale: 0.96 }}
-                transition={{ type: "spring", stiffness: 360, damping: 26 }}
-                style={{ zIndex: isAct ? 30 : 10 + idx }}
-                className={`absolute bottom-0 h-[108px] w-[78px] cursor-pointer overflow-hidden rounded-[16px] border-2 bg-[#11151C] p-0 shadow-[0_10px_24px_rgba(11,18,25,0.22)] focus:outline-none ${
-                  isAct ? "border-[#38BDF8] ring-2 ring-[#7DD3FC]/60" : "border-white/90"
+                transition={{ type: "spring", stiffness: 360, damping: 24 }}
+                style={{ zIndex: isAct ? 28 : 10 + idx }}
+                className={`absolute bottom-0 h-[116px] w-[86px] cursor-pointer overflow-hidden rounded-[18px] border-2 bg-[#11151C] p-0 shadow-[0_12px_28px_rgba(11,18,25,0.24)] focus:outline-none ${
+                  isAct ? "border-[#38BDF8] ring-2 ring-[#7DD3FC]/65" : "border-white/95"
                 }`}
               >
                 <img
@@ -171,14 +183,10 @@ export function CardHandGallery({ lang, seen }: CardHandGalleryProps) {
         </div>
       </div>
 
-      {/* Botón Liquid Metal "Dale clic" fiel a strip_04 */}
-      <div className="mt-5 flex flex-col items-center gap-2">
-        <LiquidMetalButton variant="dark" size="md" onClick={handleNext}>
-          <span className="font-light">{t.btnTapClick.split(" ")[0]}</span>
-          <strong className="font-bold">{t.btnTapClick.split(" ").slice(1).join(" ")}</strong>
-        </LiquidMetalButton>
-        <p className="m-0 text-center text-[10.5px] font-medium text-[#0B1219]/50">{t.contentTapHint}</p>
-      </div>
+      {/* Solo texto pequeño de indicación abajo (sin botón "Dale clic") */}
+      <p className="-mt-8 m-0 px-4 text-center text-[11px] font-medium text-[#0B1219]/52">
+        {t.contentTapHint}
+      </p>
     </div>
   );
 }

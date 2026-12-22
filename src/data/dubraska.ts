@@ -18,13 +18,13 @@ export interface ContentCardItem {
 
 export interface BrandEntry {
   slug: string;
+  logoFile: string;
   name: string;
   categoryEs: string;
   categoryEn: string;
   photo: string;
   photoCaptionEs: string;
   photoCaptionEn: string;
-  row: 1 | 2 | 3;
   featuredBw?: boolean;
 }
 
@@ -126,19 +126,19 @@ export const COPY = {
     contentTitleLight: "¿MI ",
     contentTitleBold: "CONTENIDO?",
     contentMarqueeWord: "CONTENIDO",
-    contentTapHint: "Toca la foto principal para ampliar el detalle · Elige una tarjeta abajo",
+    contentTapHint: "Toca la foto para ver la información · Elige una tarjeta del abanico",
     brandsTitleLight: "MIS ",
     brandsTitleBold: "MARCAS",
-    brandsBoxLabel: "Presiona el logo y verás mi trabajo con esa marca...",
+    brandsBoxLabel: "Gira la esfera y toca un logo para ver mi trabajo",
     brandsModalSub: "Colaboración oficial · Dubraska Soto",
     measuresPre: "M I S",
     measuresMarqueeWord: "MEDIDAS",
-    measuresHint: "Toca cada fotografía para revelar mis medidas",
+    measuresHint: "Toca cada fotografía para ampliar y ver mis medidas",
     measuresTapBadge: "Tocar",
     pricesTitleLight: "MIS ",
     pricesTitleBold: "PRECIOS",
     pricesPrivacyMsg:
-      "Por privacidad y cuidado comercial de cada campaña, mis tarifas son confidenciales. Solicita tu código de acceso de 4 dígitos para ver el tarifario oficial.",
+      "Por privacidad comercial mis tarifas son reservadas. Solicita tu código de 4 dígitos para ver el tarifario.",
     pricesOtpHint: "Ingresa tu código de 4 dígitos",
     pricesOtpError: "Código incorrecto. Solicítalo directo por WhatsApp.",
     pricesOtpSuccess: "¡Código verificado! Abriendo tarifas privadas...",
@@ -192,19 +192,19 @@ export const COPY = {
     contentTitleLight: "MY ",
     contentTitleBold: "CONTENT?",
     contentMarqueeWord: "CONTENT",
-    contentTapHint: "Tap the main photo to expand details · Pick a card below",
+    contentTapHint: "Tap the photo to reveal info · Pick any card from the fan",
     brandsTitleLight: "MY ",
     brandsTitleBold: "BRANDS",
-    brandsBoxLabel: "Tap any logo to see my work with that brand...",
+    brandsBoxLabel: "Spin the sphere & tap any logo to view my work",
     brandsModalSub: "Official collaboration · Dubraska Soto",
     measuresPre: "M Y",
     measuresMarqueeWord: "STATS",
-    measuresHint: "Tap each photo to reveal my measurements",
+    measuresHint: "Tap each photo to zoom & reveal my stats",
     measuresTapBadge: "Tap",
     pricesTitleLight: "MY ",
     pricesTitleBold: "RATES",
     pricesPrivacyMsg:
-      "For commercial privacy, my rates are reserved exclusively for brands and agencies. Request your 4-digit access code to unlock the official rate card.",
+      "For commercial privacy, my rates are reserved. Request your 4-digit access code to unlock the official rate card.",
     pricesOtpHint: "Enter your 4-digit access code",
     pricesOtpError: "Incorrect code. Request your code via WhatsApp.",
     pricesOtpSuccess: "Verified! Unlocking private rate card...",
@@ -346,66 +346,42 @@ export const MEASUREMENTS_RIGHT = [
   { labelEs: "Camisa", labelEn: "Top", textValue: "S" },
 ] as const;
 
-/** 53 marcas reales (3 filas lentas en Mis Marcas + selección top en B&N en Quién Soy) */
+/** 34 marcas reales con logotipos oficiales verificados (esfera 3D Mis Marcas + cinta B&N en Quién Soy) */
 export const BRANDS: BrandEntry[] = [
-  // Row 1 (18 marcas)
-  { slug: "ocean-drive", name: "Ocean Drive", categoryEs: "Editorial & Corresponsalía", categoryEn: "Editorial & Hosting", photo: "assets/portfolio/ed_02.jpg", photoCaptionEs: "Cobertura editorial & alfombra roja · Ocean Drive", photoCaptionEn: "Editorial & red carpet correspondent · Ocean Drive", row: 1, featuredBw: true },
-  { slug: "avanti", name: "Avanti", categoryEs: "Moda & Lujo", categoryEn: "Luxury Retail", photo: "assets/portfolio/ed_01.jpg", photoCaptionEs: "Editorial alta moda · Avanti", photoCaptionEn: "High-fashion editorial · Avanti", row: 1, featuredBw: true },
-  { slug: "monastery", name: "Monastery", categoryEs: "Moda Couture", categoryEn: "Couture Fashion", photo: "assets/portfolio/ed_29.jpg", photoCaptionEs: "Campaña streetwear de lujo · Monastery", photoCaptionEn: "Luxury streetwear campaign · Monastery", row: 1, featuredBw: true },
-  { slug: "mulco-vzla", name: "Mulco Vzla", categoryEs: "Relojería", categoryEn: "Watches", photo: "assets/portfolio/ed_14.jpg", photoCaptionEs: "Campaña oficial de relojería · Mulco Venezuela", photoCaptionEn: "Official timepiece campaign · Mulco Venezuela", row: 1, featuredBw: true },
-  { slug: "perfumes-factory", name: "Perfumes Factory", categoryEs: "Fragancias", categoryEn: "Fragrance", photo: "assets/portfolio/ed_19.jpg", photoCaptionEs: "Campaña de fragancias Inspired · Perfumes Factory", photoCaptionEn: "Inspired fragrance campaign · Perfumes Factory", row: 1, featuredBw: true },
-  { slug: "honor", name: "Honor", categoryEs: "Tecnología", categoryEn: "Technology", photo: "assets/portfolio/ed_24.jpg", photoCaptionEs: "Campaña digital & lanzamiento · Honor", photoCaptionEn: "Digital launch campaign · Honor", row: 1, featuredBw: true },
-  { slug: "rctv", name: "RCTV", categoryEs: "Televisión & Medios", categoryEn: "Television & Media", photo: "assets/content/content_06.jpg", photoCaptionEs: "Conducción y cápsulas en pantalla · RCTV", photoCaptionEn: "On-screen hosting & segments · RCTV", row: 1, featuredBw: true },
-  { slug: "tolon-fashion-mall", name: "Tolón Fashion Mall", categoryEs: "Moda & Eventos", categoryEn: "Fashion & Events", photo: "assets/portfolio/ed_03.jpg", photoCaptionEs: "Moda, lanzamientos y alfombra roja · Tolón", photoCaptionEn: "Fashion & red carpet launches · Tolón", row: 1, featuredBw: true },
-  { slug: "salome", name: "Salomé", categoryEs: "Maquillaje & Belleza", categoryEn: "Beauty & Makeup", photo: "assets/content/content_03.jpg", photoCaptionEs: "Campaña beauty & tutorial · Salomé", photoCaptionEn: "Beauty & tutorial campaign · Salomé", row: 1, featuredBw: true },
-  { slug: "optica-caroni", name: "Óptica Caroní", categoryEs: "Óptica & Eyewear", categoryEn: "Eyewear", photo: "assets/portfolio/ed_17.jpg", photoCaptionEs: "Campaña óptica editorial · Óptica Caroní", photoCaptionEn: "Editorial eyewear campaign · Óptica Caroní", row: 1, featuredBw: true },
-  { slug: "balu", name: "Balú", categoryEs: "Moda Comercial", categoryEn: "Commercial Fashion", photo: "assets/portfolio/ed_28.jpg", photoCaptionEs: "Lookbook y campaña de temporada · Balú", photoCaptionEn: "Seasonal lookbook campaign · Balú", row: 1, featuredBw: true },
-  { slug: "leona", name: "Leona", categoryEs: "Moda", categoryEn: "Fashion", photo: "assets/portfolio/ed_04.jpg", photoCaptionEs: "Editorial y dirección de moda · Leona", photoCaptionEn: "Fashion editorial · Leona", row: 1 },
-  { slug: "naida-hogar", name: "Naida Hogar", categoryEs: "Hogar & Lifestyle", categoryEn: "Home & Lifestyle", photo: "assets/portfolio/ed_30.jpg", photoCaptionEs: "Contenido lifestyle · Naida Hogar", photoCaptionEn: "Lifestyle content · Naida Hogar", row: 1 },
-  { slug: "blossom", name: "Blossom", categoryEs: "Belleza Floral", categoryEn: "Floral Beauty", photo: "assets/portfolio/ed_12.jpg", photoCaptionEs: "Editorial beauty · Blossom", photoCaptionEn: "Beauty editorial · Blossom", row: 1 },
-  { slug: "ferrara", name: "Ferrara", categoryEs: "Diseño & Arquitectura", categoryEn: "Design & Interior", photo: "assets/portfolio/ed_06.jpg", photoCaptionEs: "Evento y contenido editorial · Ferrara", photoCaptionEn: "Design showcase · Ferrara", row: 1 },
-  { slug: "sangria-caraquena", name: "Sangría Caraqueña", categoryEs: "Lifestyle & Bebidas", categoryEn: "Lifestyle & Beverage", photo: "assets/portfolio/ed_26.jpg", photoCaptionEs: "Campaña lifestyle & verano · Sangría Caraqueña", photoCaptionEn: "Summer lifestyle campaign · Sangría Caraqueña", row: 1 },
-  { slug: "queso-montesano", name: "Queso Montesano", categoryEs: "Gastronomía", categoryEn: "Food & Lifestyle", photo: "assets/portfolio/ed_30.jpg", photoCaptionEs: "Campaña comercial · Queso Montesano", photoCaptionEn: "Commercial campaign · Queso Montesano", row: 1 },
-  { slug: "ds-clinic", name: "DS Clinic", categoryEs: "Estética & Skincare", categoryEn: "Aesthetics & Skincare", photo: "assets/portfolio/ed_10.jpg", photoCaptionEs: "Clean beauty & cuidado facial · DS Clinic", photoCaptionEn: "Clean beauty & skincare · DS Clinic", row: 1 },
-
-  // Row 2 (18 marcas)
-  { slug: "frigilux", name: "Frigilux", categoryEs: "Hogar & Electrodomésticos", categoryEn: "Home Appliances", photo: "assets/content/content_06.jpg", photoCaptionEs: "Campaña comercial e imagen · Frigilux", photoCaptionEn: "Commercial brand campaign · Frigilux", row: 2, featuredBw: true },
-  { slug: "ar28-toyota", name: "AR28 Toyota", categoryEs: "Automotriz", categoryEn: "Automotive", photo: "assets/content/content_04.jpg", photoCaptionEs: "Lanzamiento y cobertura automotriz · AR28 Toyota", photoCaptionEn: "Automotive launch & coverage · AR28 Toyota", row: 2, featuredBw: true },
-  { slug: "novex", name: "Novex", categoryEs: "Cuidado Capilar", categoryEn: "Haircare", photo: "assets/portfolio/ed_11.jpg", photoCaptionEs: "Campaña capilar & brillo · Novex", photoCaptionEn: "Haircare campaign · Novex", row: 2, featuredBw: true },
-  { slug: "belvita", name: "Belvita", categoryEs: "Consumo Masivo", categoryEn: "Consumer Brand", photo: "assets/portfolio/ed_30.jpg", photoCaptionEs: "Contenido lifestyle & comercial · Belvita", photoCaptionEn: "Lifestyle & commercial spot · Belvita", row: 2, featuredBw: true },
-  { slug: "rori", name: "Rori", categoryEs: "Moda & Sastrería", categoryEn: "Tailoring & Fashion", photo: "assets/portfolio/ed_07.jpg", photoCaptionEs: "Editorial elegancia · Rori", photoCaptionEn: "Elegance editorial · Rori", row: 2, featuredBw: true },
-  { slug: "tendencias", name: "Tendencias", categoryEs: "Revista & Moda", categoryEn: "Fashion Magazine", photo: "assets/portfolio/ed_05.jpg", photoCaptionEs: "Editorial de moda · Tendencias", photoCaptionEn: "Fashion editorial · Tendencias", row: 2 },
-  { slug: "benmo-motos", name: "Benmo Motos", categoryEs: "Movilidad", categoryEn: "Mobility", photo: "assets/portfolio/ed_25.jpg", photoCaptionEs: "Campaña comercial · Benmo Motos", photoCaptionEn: "Commercial campaign · Benmo Motos", row: 2 },
-  { slug: "gina", name: "GINA", categoryEs: "Moda & Retail", categoryEn: "Fashion Retail", photo: "assets/portfolio/ed_22.jpg", photoCaptionEs: "Campaña de temporada · GINA", photoCaptionEn: "Seasonal fashion campaign · GINA", row: 2 },
-  { slug: "tramas-brand-shop", name: "Tramas Brand Shop", categoryEs: "Moda & Accesorios", categoryEn: "Fashion & Accessories", photo: "assets/portfolio/ed_23.jpg", photoCaptionEs: "Styling & lookbook · Tramas Brand Shop", photoCaptionEn: "Styling & lookbook · Tramas Brand Shop", row: 2 },
-  { slug: "most-wanted", name: "Most Wanted", categoryEs: "Moda Urbana", categoryEn: "Urban Fashion", photo: "assets/portfolio/ed_29.jpg", photoCaptionEs: "Editorial urbano · Most Wanted", photoCaptionEn: "Urban editorial · Most Wanted", row: 2 },
-  { slug: "vanity", name: "Vanity", categoryEs: "Belleza & Moda", categoryEn: "Beauty & Fashion", photo: "assets/portfolio/ed_08.jpg", photoCaptionEs: "Editorial glam & beauty · Vanity", photoCaptionEn: "Glam & beauty editorial · Vanity", row: 2 },
-  { slug: "kingo", name: "Kingo", categoryEs: "Comercial", categoryEn: "Commercial", photo: "assets/portfolio/ed_28.jpg", photoCaptionEs: "Producción comercial · Kingo", photoCaptionEn: "Commercial production · Kingo", row: 2 },
-  { slug: "jadu", name: "JADU", categoryEs: "Moda", categoryEn: "Fashion", photo: "assets/portfolio/ed_04.jpg", photoCaptionEs: "Campaña editorial · JADU", photoCaptionEn: "Editorial campaign · JADU", row: 2 },
-  { slug: "jac-autos", name: "JAC Autos", categoryEs: "Automotriz", categoryEn: "Automotive", photo: "assets/content/content_04.jpg", photoCaptionEs: "Presentación y cobertura automotriz · JAC Autos", photoCaptionEn: "Automotive showcase · JAC Autos", row: 2 },
-  { slug: "by-angelica-rivera", name: "By Angélica Rivera", categoryEs: "Alta Costura", categoryEn: "Haute Couture", photo: "assets/portfolio/ed_01.jpg", photoCaptionEs: "Editorial alta costura · By Angélica Rivera", photoCaptionEn: "Haute couture editorial · By Angélica Rivera", row: 2 },
-  { slug: "space-tour", name: "Space Tour", categoryEs: "Viajes & Experiencias", categoryEn: "Travel & Experiences", photo: "assets/portfolio/ed_27.jpg", photoCaptionEs: "Lifestyle & viajes · Space Tour", photoCaptionEn: "Travel & lifestyle · Space Tour", row: 2 },
-  { slug: "tu-evento-vzla", name: "Tu Evento Venezuela", categoryEs: "Eventos & Producción", categoryEn: "Events & Production", photo: "assets/portfolio/ed_02.jpg", photoCaptionEs: "Cobertura de eventos · Tu Evento Venezuela", photoCaptionEn: "Event coverage · Tu Evento Venezuela", row: 2 },
-  { slug: "keiko", name: "Keiko", categoryEs: "Moda & Belleza", categoryEn: "Fashion & Beauty", photo: "assets/portfolio/ed_13.jpg", photoCaptionEs: "Editorial beauty · Keiko", photoCaptionEn: "Beauty editorial · Keiko", row: 2 },
-
-  // Row 3 (17 marcas)
-  { slug: "alejandria-sunglass", name: "Alejandría Sunglass", categoryEs: "Lentes & Accesorios", categoryEn: "Sunglasses", photo: "assets/portfolio/ed_18.jpg", photoCaptionEs: "Campaña eyewear & estilo · Alejandría Sunglass", photoCaptionEn: "Eyewear campaign · Alejandría Sunglass", row: 3 },
-  { slug: "muba-cosmeticos", name: "Muba Cosméticos", categoryEs: "Cosméticos", categoryEn: "Cosmetics", photo: "assets/portfolio/ed_09.jpg", photoCaptionEs: "Campaña makeup editorial · Muba Cosméticos", photoCaptionEn: "Editorial makeup · Muba Cosméticos", row: 3 },
-  { slug: "ovejita", name: "Ovejita", categoryEs: "Moda Esencial", categoryEn: "Apparel", photo: "assets/portfolio/ed_28.jpg", photoCaptionEs: "Campaña comercial · Ovejita", photoCaptionEn: "Commercial campaign · Ovejita", row: 3 },
-  { slug: "mundo-total", name: "Mundo Total", categoryEs: "Retail & Tiendas", categoryEn: "Retail", photo: "assets/portfolio/ed_22.jpg", photoCaptionEs: "Campaña multi-categoría · Mundo Total", photoCaptionEn: "Multi-category campaign · Mundo Total", row: 3 },
-  { slug: "planet-sport", name: "Planet Sport", categoryEs: "Deportivo & Lifestyle", categoryEn: "Sportswear", photo: "assets/portfolio/ed_28.jpg", photoCaptionEs: "Campaña active & sport · Planet Sport", photoCaptionEn: "Activewear campaign · Planet Sport", row: 3 },
-  { slug: "gasperini", name: "Gasperini", categoryEs: "Moda & Diseño", categoryEn: "Fashion & Design", photo: "assets/portfolio/ed_03.jpg", photoCaptionEs: "Lookbook editorial · Gasperini", photoCaptionEn: "Editorial lookbook · Gasperini", row: 3 },
-  { slug: "sk-vzla", name: "sk.vzla", categoryEs: "Moda & Estilo", categoryEn: "Fashion", photo: "assets/portfolio/ed_24.jpg", photoCaptionEs: "Campaña digital · sk.vzla", photoCaptionEn: "Digital fashion campaign · sk.vzla", row: 3 },
-  { slug: "twins", name: "Twins", categoryEs: "Moda", categoryEn: "Fashion", photo: "assets/portfolio/ed_23.jpg", photoCaptionEs: "Campaña moda · Twins", photoCaptionEn: "Fashion campaign · Twins", row: 3 },
-  { slug: "consagro", name: "Consagro", categoryEs: "Corporativo", categoryEn: "Corporate", photo: "assets/content/content_06.jpg", photoCaptionEs: "Contenido corporativo · Consagro", photoCaptionEn: "Corporate audiovisual · Consagro", row: 3 },
-  { slug: "fru-fru", name: "Fru-Fru", categoryEs: "Moda & Accesorios", categoryEn: "Fashion & Accessories", photo: "assets/portfolio/ed_12.jpg", photoCaptionEs: "Campaña femenina · Fru-Fru", photoCaptionEn: "Feminine style campaign · Fru-Fru", row: 3 },
-  { slug: "spa-manos", name: "Spa Manos", categoryEs: "Bienestar & Belleza", categoryEn: "Beauty & Spa", photo: "assets/portfolio/ed_13.jpg", photoCaptionEs: "Beauty & cuidado de manos · Spa Manos", photoCaptionEn: "Beauty & wellness · Spa Manos", row: 3 },
-  { slug: "xic-xoc", name: "Xic & Xoc", categoryEs: "Moda & Lifestyle", categoryEn: "Fashion & Lifestyle", photo: "assets/portfolio/ed_25.jpg", photoCaptionEs: "Campaña editorial · Xic & Xoc", photoCaptionEn: "Editorial campaign · Xic & Xoc", row: 3 },
-  { slug: "jenaf-studios", name: "Jenaf Studios", categoryEs: "Producción & Estudio", categoryEn: "Studio Production", photo: "assets/portfolio/ed_06.jpg", photoCaptionEs: "Producción editorial · Jenaf Studios", photoCaptionEn: "Studio production · Jenaf Studios", row: 3 },
-  { slug: "cc-lider", name: "Centro Comercial Líder", categoryEs: "Eventos & Retail", categoryEn: "Mall & Events", photo: "assets/portfolio/ed_16.jpg", photoCaptionEs: "Cobertura y campañas · C.C. Líder", photoCaptionEn: "Events & campaigns · C.C. Líder", row: 3 },
-  { slug: "printer-group-ve", name: "Printer Group VE", categoryEs: "Corporativo & Impresión", categoryEn: "Corporate & Print", photo: "assets/portfolio/ed_17.jpg", photoCaptionEs: "Imagen comercial · Printer Group VE", photoCaptionEn: "Brand campaign · Printer Group VE", row: 3 },
-  { slug: "macaracuay-grille", name: "Macaracuay Grille", categoryEs: "Gastronomía", categoryEn: "Dining & Lifestyle", photo: "assets/portfolio/ed_07.jpg", photoCaptionEs: "Experiencia gastronómica · Macaracuay Grille", photoCaptionEn: "Dining experience · Macaracuay Grille", row: 3 },
-  { slug: "hiper-licores", name: "Hiper Licores Macaracuay", categoryEs: "Lifestyle & Eventos", categoryEn: "Lifestyle & Events", photo: "assets/portfolio/ed_20.jpg", photoCaptionEs: "Campaña y lanzamientos · Hiper Licores Macaracuay", photoCaptionEn: "Launches & lifestyle · Hiper Licores Macaracuay", row: 3 },
+  { slug: "ocean-drive", logoFile: "ocean-drive.png", name: "Ocean Drive", categoryEs: "Editorial & Corresponsalía", categoryEn: "Editorial & Hosting", photo: "assets/portfolio/ed_02.jpg", photoCaptionEs: "Ocean Drive Venezuela", photoCaptionEn: "Ocean Drive Venezuela", featuredBw: true },
+  { slug: "avanti", logoFile: "avanti.svg", name: "Avanti", categoryEs: "Moda & Lujo", categoryEn: "Luxury Retail", photo: "assets/portfolio/ed_01.jpg", photoCaptionEs: "Galería Avanti", photoCaptionEn: "Galería Avanti", featuredBw: true },
+  { slug: "monastery", logoFile: "monastery.png", name: "Monastery", categoryEs: "Moda Couture", categoryEn: "Couture Fashion", photo: "assets/portfolio/ed_29.jpg", photoCaptionEs: "Monastery Couture", photoCaptionEn: "Monastery Couture", featuredBw: true },
+  { slug: "mulco-vzla", logoFile: "mulco-vzla.png", name: "Mulco Vzla", categoryEs: "Relojería", categoryEn: "Watches", photo: "assets/portfolio/ed_14.jpg", photoCaptionEs: "Mulco Venezuela", photoCaptionEn: "Mulco Venezuela", featuredBw: true },
+  { slug: "perfumes-factory", logoFile: "perfumes-factory.png", name: "Perfumes Factory", categoryEs: "Fragancias", categoryEn: "Fragrance", photo: "assets/portfolio/ed_19.jpg", photoCaptionEs: "Perfumes Factory", photoCaptionEn: "Perfumes Factory", featuredBw: true },
+  { slug: "honor", logoFile: "honor.svg", name: "Honor", categoryEs: "Tecnología", categoryEn: "Technology", photo: "assets/portfolio/ed_24.jpg", photoCaptionEs: "Honor", photoCaptionEn: "Honor", featuredBw: true },
+  { slug: "salome", logoFile: "salome.png", name: "Salomé Makeup", categoryEs: "Maquillaje & Belleza", categoryEn: "Beauty & Makeup", photo: "assets/content/content_03.jpg", photoCaptionEs: "Salomé Makeup", photoCaptionEn: "Salomé Makeup", featuredBw: true },
+  { slug: "optica-caroni", logoFile: "optica-caroni.png", name: "Óptica Caroní", categoryEs: "Óptica & Eyewear", categoryEn: "Eyewear", photo: "assets/portfolio/ed_17.jpg", photoCaptionEs: "Óptica Caroní", photoCaptionEn: "Óptica Caroní", featuredBw: true },
+  { slug: "balu", logoFile: "balu.png", name: "Balú", categoryEs: "Moda Comercial", categoryEn: "Commercial Fashion", photo: "assets/portfolio/ed_28.jpg", photoCaptionEs: "Balú Moda", photoCaptionEn: "Balú Moda", featuredBw: true },
+  { slug: "ferrara", logoFile: "ferrara.png", name: "Ferrara", categoryEs: "Diseño & Arquitectura", categoryEn: "Design & Interior", photo: "assets/portfolio/ed_06.jpg", photoCaptionEs: "Ferrara", photoCaptionEn: "Ferrara", featuredBw: true },
+  { slug: "rctv", logoFile: "rctv.png", name: "RCTV", categoryEs: "Televisión & Medios", categoryEn: "Television & Media", photo: "assets/content/content_06.jpg", photoCaptionEs: "RCTV", photoCaptionEn: "RCTV", featuredBw: true },
+  { slug: "frigilux", logoFile: "frigilux.png", name: "Frigilux", categoryEs: "Hogar & Electrodomésticos", categoryEn: "Home Appliances", photo: "assets/portfolio/ed_30.jpg", photoCaptionEs: "Frigilux", photoCaptionEn: "Frigilux", featuredBw: true },
+  { slug: "novex", logoFile: "novex.png", name: "Novex", categoryEs: "Cuidado Capilar", categoryEn: "Haircare", photo: "assets/portfolio/ed_11.jpg", photoCaptionEs: "Novex", photoCaptionEn: "Novex", featuredBw: true },
+  { slug: "muba-cosmeticos", logoFile: "muba-cosmeticos.png", name: "Muba Cosméticos", categoryEs: "Cosméticos", categoryEn: "Cosmetics", photo: "assets/portfolio/ed_09.jpg", photoCaptionEs: "Muba Cosméticos", photoCaptionEn: "Muba Cosméticos", featuredBw: true },
+  { slug: "ar28-toyota", logoFile: "ar28-toyota.svg", name: "AR28 Toyota", categoryEs: "Automotriz", categoryEn: "Automotive", photo: "assets/content/content_04.jpg", photoCaptionEs: "AR28 Toyota", photoCaptionEn: "AR28 Toyota" },
+  { slug: "jac-autos", logoFile: "jac-autos.png", name: "JAC Autos", categoryEs: "Automotriz", categoryEn: "Automotive", photo: "assets/content/content_04.jpg", photoCaptionEs: "JAC Motors", photoCaptionEn: "JAC Motors" },
+  { slug: "belvita", logoFile: "belvita.png", name: "belVita", categoryEs: "Consumo Masivo", categoryEn: "Consumer Brand", photo: "assets/portfolio/ed_30.jpg", photoCaptionEs: "belVita", photoCaptionEn: "belVita" },
+  { slug: "by-angelica-rivera", logoFile: "by-angelica-rivera.png", name: "By Angélica Rivera", categoryEs: "Alta Costura", categoryEn: "Haute Couture", photo: "assets/portfolio/ed_03.jpg", photoCaptionEs: "By Angélica Rivera", photoCaptionEn: "By Angélica Rivera" },
+  { slug: "blossom", logoFile: "blossom.svg", name: "Blossom", categoryEs: "Belleza", categoryEn: "Beauty", photo: "assets/portfolio/ed_12.jpg", photoCaptionEs: "Blossom", photoCaptionEn: "Blossom" },
+  { slug: "gina", logoFile: "gina.png", name: "GINA", categoryEs: "Moda & Retail", categoryEn: "Fashion Retail", photo: "assets/portfolio/ed_22.jpg", photoCaptionEs: "GINA", photoCaptionEn: "GINA" },
+  { slug: "jadu", logoFile: "jadu.png", name: "JADU", categoryEs: "Moda & Accesorios", categoryEn: "Fashion & Accessories", photo: "assets/portfolio/ed_23.jpg", photoCaptionEs: "JADU", photoCaptionEn: "JADU" },
+  { slug: "twins", logoFile: "twins.png", name: "Twins", categoryEs: "Calzado & Carteras", categoryEn: "Footwear & Bags", photo: "assets/portfolio/ed_22.jpg", photoCaptionEs: "Twins Venezuela", photoCaptionEn: "Twins Venezuela" },
+  { slug: "kingo", logoFile: "kingo.png", name: "Kingo", categoryEs: "Televisión & Sorteos", categoryEn: "TV & Live Draws", photo: "assets/content/content_06.jpg", photoCaptionEs: "Kingo Oficial", photoCaptionEn: "Kingo Oficial" },
+  { slug: "keiko", logoFile: "keiko.png", name: "Keiko Eyewear", categoryEs: "Óptica & Moda", categoryEn: "Eyewear & Fashion", photo: "assets/portfolio/ed_18.jpg", photoCaptionEs: "Keiko Eyewear", photoCaptionEn: "Keiko Eyewear" },
+  { slug: "alejandria-sunglass", logoFile: "alejandria-sunglass.png", name: "Alejandría Sunglass", categoryEs: "Lentes & Accesorios", categoryEn: "Sunglasses", photo: "assets/portfolio/ed_17.jpg", photoCaptionEs: "Opti Alejandría", photoCaptionEn: "Opti Alejandría" },
+  { slug: "mundo-total", logoFile: "mundo-total.svg", name: "Mundo Total", categoryEs: "Retail & Tiendas", categoryEn: "Retail", photo: "assets/portfolio/ed_04.jpg", photoCaptionEs: "Mundo Total", photoCaptionEn: "Mundo Total" },
+  { slug: "ovejita", logoFile: "ovejita.png", name: "Ovejita", categoryEs: "Moda Esencial", categoryEn: "Apparel", photo: "assets/portfolio/ed_28.jpg", photoCaptionEs: "Ovejita", photoCaptionEn: "Ovejita" },
+  { slug: "naida-hogar", logoFile: "naida-hogar.png", name: "Naida Hogar", categoryEs: "Hogar & Tecnología", categoryEn: "Home & Tech", photo: "assets/portfolio/ed_30.jpg", photoCaptionEs: "Naida Hogar", photoCaptionEn: "Naida Hogar" },
+  { slug: "most-wanted", logoFile: "most-wanted.png", name: "Most Wanted", categoryEs: "Moda Urbana", categoryEn: "Urban Fashion", photo: "assets/portfolio/ed_29.jpg", photoCaptionEs: "Most Wanted", photoCaptionEn: "Most Wanted" },
+  { slug: "spa-manos", logoFile: "spa-manos.png", name: "SpaManos", categoryEs: "Bienestar & Belleza", categoryEn: "Beauty & Spa", photo: "assets/portfolio/ed_13.jpg", photoCaptionEs: "SpaManos", photoCaptionEn: "SpaManos" },
+  { slug: "jenaf-studios", logoFile: "jenaf-studios.png", name: "Jenaf Studio", categoryEs: "Estilismo & Belleza", categoryEn: "Beauty Studio", photo: "assets/portfolio/ed_08.jpg", photoCaptionEs: "Jenaf Studio", photoCaptionEn: "Jenaf Studio" },
+  { slug: "space-tour", logoFile: "space-tour.png", name: "Space Tours", categoryEs: "Viajes & Experiencias", categoryEn: "Travel & Experiences", photo: "assets/portfolio/ed_27.jpg", photoCaptionEs: "Space Tours", photoCaptionEn: "Space Tours" },
+  { slug: "consagro", logoFile: "consagro.png", name: "Consagro", categoryEs: "Diseño & Revestimientos", categoryEn: "Design & Surfaces", photo: "assets/portfolio/ed_07.jpg", photoCaptionEs: "Consagro", photoCaptionEn: "Consagro" },
+  { slug: "printer-group-ve", logoFile: "printer-group-ve.png", name: "Printer Group VE", categoryEs: "Corporativo & Impresión", categoryEn: "Corporate & Print", photo: "assets/portfolio/ed_25.jpg", photoCaptionEs: "Printer Group VE", photoCaptionEn: "Printer Group VE" },
 ];
 
 /** 10 tarifas reales exactas de Dubraska Soto (0 datos inventados, mensaje WhatsApp distinto por tarjeta) */

@@ -32,14 +32,14 @@ export function ClientsBwMarquee() {
         const hovered = el.parentElement?.matches(":hover");
         if (hovered) {
           el.style.opacity = "1";
-          el.style.filter = "grayscale(100%) brightness(0) contrast(1.2)";
+          el.style.filter = "grayscale(100%) contrast(1.45) brightness(0.85)";
           return;
         }
         const b = el.getBoundingClientRect();
         const d = Math.min(1, Math.abs(b.left + b.width / 2 - cx) / half);
-        const k = Math.pow(1 - d, 1.3);
-        el.style.opacity = String(0.2 + 0.8 * k);
-        el.style.filter = "grayscale(100%) brightness(0)";
+        const k = Math.pow(1 - d, 1.25);
+        el.style.opacity = String(0.24 + 0.76 * k);
+        el.style.filter = "grayscale(100%) contrast(1.3) brightness(0.92)";
       });
       raf = requestAnimationFrame(loop);
     };
@@ -80,12 +80,12 @@ export function ClientsBwMarquee() {
           >
             <img
               data-bw-logo
-              src={asset(`assets/logos/${b.slug}.svg`)}
+              src={asset(`assets/logos/${b.logoFile}`)}
               alt={idx < topBrands.length ? b.name : ""}
               loading="lazy"
               draggable={false}
-              className="h-8 w-auto max-w-none origin-center transition-transform duration-300 ease-out group-hover:scale-[1.22]"
-              style={{ filter: "grayscale(100%) brightness(0)" }}
+              className="h-8 w-auto max-w-[116px] origin-center object-contain transition-transform duration-300 ease-out group-hover:scale-[1.22]"
+              style={{ filter: "grayscale(100%) contrast(1.3) brightness(0.92)" }}
             />
           </div>
         ))}

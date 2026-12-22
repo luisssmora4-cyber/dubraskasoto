@@ -24,8 +24,8 @@ function replyFromDu(raw: string, lang: Lang): Omit<ChatMessage, "id" | "from"> 
     return {
       text:
         lang === "es"
-          ? "¡Hola! Soy Du 🤍, el asistente de Dubraska Soto. Cuéntame, ¿estás buscando reservar una campaña, conocer sus medidas, ver sus polas o solicitar su código de tarifas?"
-          : "Hi! I'm Du 🤍, Dubraska Soto's assistant. Tell me—are you looking to book a campaign, check her measurements, view her digitals, or request her private rate code?",
+          ? "¡Hola! Soy Du 🤍, tu asistente. Cuéntame, ¿qué necesitas hoy? Te puedo ayudar con campañas, medidas, polas, tarifas o cualquier duda."
+          : "Hi! I'm Du 🤍, your assistant. Tell me—what do you need today? I can help with campaigns, stats, digitals, rates, or anything else.",
     };
   }
 
@@ -33,12 +33,12 @@ function replyFromDu(raw: string, lang: Lang): Omit<ChatMessage, "id" | "from"> 
     return {
       text:
         lang === "es"
-          ? "Por privacidad comercial, las tarifas de Dubraska se desbloquean con un código de 4 dígitos en la sección «Mis Precios». Puedes pedírselo directo por WhatsApp al 0414-0178906 y te atiende súper rápido 🤍."
-          : "For commercial privacy, Dubraska's rates unlock with a 4-digit access code in the Rates section. Tap below to request it directly on WhatsApp 🤍.",
+          ? "Por privacidad comercial las tarifas se desbloquean con un código de 4 dígitos en la sección «Mis Precios». Puedes pedirlo directo por WhatsApp al 0414-0178906 y te respondemos súper rápido 🤍."
+          : "For commercial privacy, rates unlock with a 4-digit access code in the Rates section. Tap below to request it directly on WhatsApp 🤍.",
       actionHref: CONTACT.whatsappUrl(
         lang === "es"
-          ? "Hola Dubraska, Du 🤍 me dio tu contacto para solicitar el código de acceso a tus tarifas 2027."
-          : "Hi Dubraska, Du 🤍 shared your contact so I can request the access code for your 2027 rates.",
+          ? "Hola, vengo desde el Media Kit 2027 (chat con Du 🤍) para solicitar el código de acceso de 4 dígitos a las tarifas."
+          : "Hi, reaching out from the 2027 Media Kit (Du 🤍 chat) to request the 4-digit rate card code.",
       ),
       actionLabel: lang === "es" ? "Pedir código por WhatsApp" : "Request code on WhatsApp",
     };
@@ -48,8 +48,8 @@ function replyFromDu(raw: string, lang: Lang): Omit<ChatMessage, "id" | "from"> 
     return {
       text:
         lang === "es"
-          ? "Claro que sí 🤍 Sus medidas oficiales son: Altura 1,70 m · Busto 84 · Cintura 60 · Cadera 90 · Camisa S · Jean talla 3. También puedes ver sus Polas naturales en estudio."
-          : "Of course 🤍 Her official stats are: Height 1.70 m · Bust 84 · Waist 60 · Hips 90 · Top S · Jeans size 3. You can also view her natural studio Polas.",
+          ? "Claro 🤍 Las medidas oficiales son: Altura 1,70 m · Busto 84 · Cintura 60 · Cadera 90 · Camisa S · Jean talla 3. También puedes abrir la galería exclusiva de Polas."
+          : "Of course 🤍 Official stats: Height 1.70 m · Bust 84 · Waist 60 · Hips 90 · Top S · Jeans size 3. You can also explore the exclusive Polas gallery.",
     };
   }
 
@@ -57,8 +57,8 @@ function replyFromDu(raw: string, lang: Lang): Omit<ChatMessage, "id" | "from"> 
     return {
       text:
         lang === "es"
-          ? "Tenemos una galería exclusiva solo con sus 18 Polas oficiales en luz natural de estudio. Toca el botón «Polas» en Mis Medidas o en el menú superior 🤍."
-          : "We have a dedicated gallery featuring her 18 pure natural-light studio Polas. Tap the «Digitals / Polas» button in Stats or the menu 🤍.",
+          ? "Tienes una galería dedicada solo con las 18 Polas naturales en estudio. Toca «Polas» aquí abajo o en la sección Mis Medidas 🤍."
+          : "There is a dedicated gallery with all 18 pure natural-light studio Polas. Tap «Polas» right below or in the Stats section 🤍.",
     };
   }
 
@@ -66,8 +66,8 @@ function replyFromDu(raw: string, lang: Lang): Omit<ChatMessage, "id" | "from"> 
     return {
       text:
         lang === "es"
-          ? "Dubraska ha trabajado con más de 50 marcas de moda, belleza, relojería y TV como Ocean Drive, Avanti, Monastery, Mulco Vzla, Perfumes Factory, Honor, RCTV, Tolón, Salomé y Óptica Caroní. ¡Si tocas cualquier logo en «Mis Marcas» verás su trabajo!"
-          : "Dubraska has collaborated with 50+ fashion, beauty, watch, and TV brands including Ocean Drive, Avanti, Monastery, Mulco Vzla, Perfumes Factory, Honor, RCTV, and Tolón. Tap any logo in My Brands to view her editorial work!",
+          ? "En la esfera 3D de «Mis Marcas» puedes girar y tocar cualquiera de los logos oficiales (Avanti, Ocean Drive, Monastery, Mulco, Perfumes Factory, Honor, RCTV, Salomé y más) para ver el trabajo en foto grande 🤍."
+          : "In the 3D «My Brands» sphere you can spin and tap any official brand logo (Avanti, Ocean Drive, Monastery, Mulco, Perfumes Factory, Honor, RCTV, Salomé & more) to view full campaign photography 🤍.",
     };
   }
 
@@ -75,8 +75,8 @@ function replyFromDu(raw: string, lang: Lang): Omit<ChatMessage, "id" | "from"> 
     return {
       text:
         lang === "es"
-          ? "Dubraska es diseñadora de moda (creadora de Duby), modelo, actriz y creadora de contenido: produce UGC, Reels integrales, actuación para comerciales, cobertura de eventos/alfombra roja, campañas de imagen y cápsulas para TV."
-          : "Dubraska is a fashion designer (founder of Duby), model, actress, and creator: she delivers UGC, full-production Reels, commercial acting, red-carpet/event coverage, brand ambassadorships, and TV hosting.",
+          ? "Se produce contenido UGC, Reels y videos comerciales integrales, actuación para comerciales, cobertura de eventos y alfombra roja, campañas de imagen de marca y cápsulas para TV o plataformas digitales."
+          : "Services include UGC content, full-production commercial Reels, commercial acting, red-carpet & event coverage, brand ambassadorships, and TV/digital hosting.",
     };
   }
 
@@ -84,12 +84,12 @@ function replyFromDu(raw: string, lang: Lang): Omit<ChatMessage, "id" | "from"> 
     return {
       text:
         lang === "es"
-          ? "Puedes escribirle directo al WhatsApp +58 414 017 8906, al correo dubraskasoto30@gmail.com o por Instagram @dubraskaso. ¡Le encantará conocer tu proyecto!"
-          : "You can reach her directly on WhatsApp +58 414 017 8906, email dubraskasoto30@gmail.com, or Instagram @dubraskaso. She'd love to hear about your project!",
+          ? "Puedes escribir directo al WhatsApp +58 414 017 8906, al correo dubraskasoto30@gmail.com o por Instagram @dubraskaso."
+          : "You can reach out directly via WhatsApp +58 414 017 8906, email dubraskasoto30@gmail.com, or Instagram @dubraskaso.",
       actionHref: CONTACT.whatsappUrl(
         lang === "es"
-          ? "Hola Dubraska, vengo desde tu Media Kit interactivo (chat con Du 🤍) para conversar una propuesta."
-          : "Hi Dubraska, reaching out from your interactive Media Kit (Du 🤍 chat) to discuss a campaign.",
+          ? "Hola, vengo desde el Media Kit interactivo (chat con Du 🤍) para conversar una propuesta."
+          : "Hi, reaching out from the interactive Media Kit (Du 🤍 chat) to discuss a campaign.",
       ),
       actionLabel: lang === "es" ? "Escribir por WhatsApp" : "Message on WhatsApp",
     };
@@ -98,18 +98,16 @@ function replyFromDu(raw: string, lang: Lang): Omit<ChatMessage, "id" | "from"> 
   return {
     text:
       lang === "es"
-        ? "Hola, soy Du 🤍, el asistente de Dubraska Soto. Cuéntame qué necesitas saber sobre su trabajo (contenido UGC, campañas, marcas, medidas, polas o cómo pedir el código de tarifas) y te ayudo al instante."
-        : "Hi, I'm Du 🤍, Dubraska Soto's assistant. Tell me what you'd like to know about her work (UGC, campaigns, brands, measurements, polas, or how to request her rate code) and I'll help right away.",
+        ? "Soy Du 🤍, tu asistente. Cuéntame qué necesitas saber — te ayudo con contenido, campañas, marcas, medidas, polas o el código de tarifas."
+        : "I'm Du 🤍, your assistant. Tell me what you need—I can help with content, campaigns, brands, stats, polas, or the rate card code.",
   };
 }
 
 /**
  * Asistente de IA Du 🤍:
- * - Mascota flotante inspirada en 21st.dev · carolinaraulino/ai-agent-mascot:
- *   Esfera 3D azul cielo (en vez de rana) con dos ojitos en rayas verticales (`| |`)
- *   que parpadean y siguen suavemente el punto donde el usuario toca o mueve en el teléfono.
- * - Chat inspirado en 21st.dev · louisstudios/assistant-wall:
- *   Muro de tarjetas translúcidas azul cielo transparente que se deslizan suavemente hacia arriba.
+ * - Esfera 3D azul cielo con dos ojos en rayas verticales (`| |`) que siguen donde presionas.
+ * - Nombre "Du 🤍" posicionado ARRIBA de la esfera (no a un lado).
+ * - Saluda de forma cercana como "soy Du 🤍, tu asistente, cuéntame..." sin mencionar el nombre de ella.
  */
 export function DuAssistant({ lang, onJumpSection, onOpenPolas }: DuAssistantProps) {
   const [open, setOpen] = useState(false);
@@ -122,15 +120,14 @@ export function DuAssistant({ lang, onJumpSection, onOpenPolas }: DuAssistantPro
       from: "du",
       text:
         lang === "es"
-          ? "Hola, soy Du 🤍, el asistente de Dubraska Soto. Cuéntame, ¿en qué puedo ayudarte hoy?"
-          : "Hi, I'm Du 🤍, Dubraska Soto's assistant. Tell me, how can I help you today?",
+          ? "Hola, soy Du 🤍, tu asistente. Cuéntame, ¿en qué te puedo ayudar hoy?"
+          : "Hi, I'm Du 🤍, your assistant. Tell me, how can I help you today?",
     },
   ]);
 
   const orbRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  // Actualizar saludo inicial si cambia idioma y aún no han chateado
   useEffect(() => {
     setMessages((prev) =>
       prev.length === 1 && prev[0].id === 1
@@ -140,8 +137,8 @@ export function DuAssistant({ lang, onJumpSection, onOpenPolas }: DuAssistantPro
               from: "du",
               text:
                 lang === "es"
-                  ? "Hola, soy Du 🤍, el asistente de Dubraska Soto. Cuéntame, ¿en qué puedo ayudarte hoy?"
-                  : "Hi, I'm Du 🤍, Dubraska Soto's assistant. Tell me, how can I help you today?",
+                  ? "Hola, soy Du 🤍, tu asistente. Cuéntame, ¿en qué te puedo ayudar hoy?"
+                  : "Hi, I'm Du 🤍, your assistant. Tell me, how can I help you today?",
             },
           ]
         : prev,
@@ -182,7 +179,6 @@ export function DuAssistant({ lang, onJumpSection, onOpenPolas }: DuAssistantPro
     };
   }, []);
 
-  // Parpadeo orgánico
   useEffect(() => {
     const id = window.setInterval(() => {
       setBlink(true);
@@ -206,20 +202,20 @@ export function DuAssistant({ lang, onJumpSection, onOpenPolas }: DuAssistantPro
     setInput("");
     window.setTimeout(() => {
       setMessages((prev) => [...prev, { id: Date.now() + 1, from: "du", ...duReply }]);
-    }, 280);
+    }, 240);
   };
 
   const quickChips =
     lang === "es"
       ? [
-          { label: "Contenido", query: "¿Qué contenido hace Dubraska?" },
-          { label: "Medidas", query: "¿Cuáles son sus medidas?" },
+          { label: "Contenido", query: "¿Qué contenido se produce?" },
+          { label: "Medidas", query: "¿Cuáles son las medidas?" },
           { label: "Código precios", query: "¿Cómo obtengo el código de precios?" },
           { label: "Polas", action: () => { setOpen(false); onOpenPolas(); } },
         ]
       : [
-          { label: "Content", query: "What content does Dubraska create?" },
-          { label: "Stats", query: "What are her measurements?" },
+          { label: "Content", query: "What content is produced?" },
+          { label: "Stats", query: "What are the measurements?" },
           { label: "Rate code", query: "How do I get the rate code?" },
           { label: "Polas", action: () => { setOpen(false); onOpenPolas(); } },
         ];
@@ -260,7 +256,7 @@ export function DuAssistant({ lang, onJumpSection, onOpenPolas }: DuAssistantPro
                     </span>
                   </div>
                   <p className="m-0 text-[10.5px] font-medium text-[#0B2239]/70">
-                    {lang === "es" ? "Asistente de Dubraska Soto" : "Dubraska Soto's Assistant"}
+                    {lang === "es" ? "Tu asistente personal" : "Your personal assistant"}
                   </p>
                 </div>
               </div>
@@ -363,16 +359,16 @@ export function DuAssistant({ lang, onJumpSection, onOpenPolas }: DuAssistantPro
         )}
       </AnimatePresence>
 
-      {/* Mascota 3D Esfera Azul Cielo "Du" con ojos en dos rayas que siguen el toque */}
+      {/* Mascota 3D Esfera Azul Cielo "Du" con su nombre ARRIBA de la esfera */}
       <button
         ref={orbRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Cerrar asistente Du" : "Abrir chat con Du, asistente de Dubraska"}
-        className="pointer-events-auto group relative flex cursor-pointer items-center gap-2 border-0 bg-transparent p-0 focus:outline-none"
+        aria-label={open ? "Cerrar asistente Du" : "Abrir chat con Du"}
+        className="pointer-events-auto group relative flex cursor-pointer flex-col items-center gap-1.5 border-0 bg-transparent p-0 focus:outline-none"
       >
         {!open && (
-          <span className="rounded-full border border-white/85 bg-white/86 px-2.5 py-1 text-[11px] font-bold text-[#0369A1] shadow-[0_6px_18px_rgba(14,165,233,0.22)] backdrop-blur-md">
+          <span className="rounded-full border border-white/85 bg-white/88 px-2.5 py-0.5 text-[10.5px] font-bold text-[#0369A1] shadow-[0_6px_18px_rgba(14,165,233,0.22)] backdrop-blur-md">
             Du 🤍
           </span>
         )}

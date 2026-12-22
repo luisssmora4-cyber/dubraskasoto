@@ -60,12 +60,13 @@ export function TypewriterText({
 
     const times: number[] = [];
     let acc = delayMs;
+    const isFast = speed <= 6;
     for (let k = 0; k < full.length; k++) {
       times.push(acc);
       const ch = full[k];
-      let d = speed * (0.65 + Math.random() * 0.65);
-      if (",;:".includes(ch)) d += 55;
-      else if (".!?".includes(ch)) d += 95;
+      let d = speed * (0.7 + Math.random() * 0.55);
+      if (",;:".includes(ch)) d += isFast ? 14 : 42;
+      else if (".!?".includes(ch)) d += isFast ? 24 : 72;
       acc += d;
     }
 
@@ -81,7 +82,7 @@ export function TypewriterText({
         doneRef.current?.();
         return;
       }
-      timer = setTimeout(tick, Math.max(10, times[i] - elapsed));
+      timer = setTimeout(tick, Math.max(8, times[i] - elapsed));
     };
     timer = setTimeout(tick, delayMs);
     return () => clearTimeout(timer);
@@ -130,8 +131,7 @@ interface TitleTypeRevealProps {
 
 /**
  * Título principal editorial (estilo logo-cloud-15 + escritura tipo PC letra por letra):
- * Mantiene el contraste exacto del PDF (peso ligero + peso black) con un destello sutil
- * azul cielo / grafito mientras se escribe.
+ * Negro puro editorial (#0B1219) fiel al PDF (sin destello azul), peso ligero + peso black.
  */
 export function TitleTypeReveal({ lightText, boldText, start, className = "" }: TitleTypeRevealProps) {
   const full = `${lightText}${boldText}`;
@@ -158,7 +158,7 @@ export function TitleTypeReveal({ lightText, boldText, start, className = "" }: 
         setDone(true);
         window.clearInterval(id);
       }
-    }, 52);
+    }, 34);
     return () => window.clearInterval(id);
   }, [start, full]);
 
@@ -175,11 +175,9 @@ export function TitleTypeReveal({ lightText, boldText, start, className = "" }: 
         <span className="font-black">{boldText}</span>
       </span>
       <span aria-hidden className="absolute inset-0 flex items-center justify-center whitespace-pre">
-        <span className="font-extralight text-[#0B1219]/90">{lightText.slice(0, lightTake)}</span>
-        <span className="bg-gradient-to-r from-[#0B1219] via-[#0B1219] to-[#0369A1] bg-clip-text font-black text-transparent">
-          {boldText.slice(0, boldTake)}
-        </span>
-        {start && !done && <span className="caret text-[#0EA5E9]" />}
+        <span className="font-extralight text-[#0B1219]">{lightText.slice(0, lightTake)}</span>
+        <span className="font-black text-[#0B1219]">{boldText.slice(0, boldTake)}</span>
+        {start && !done && <span className="caret text-[#0B1219]" />}
       </span>
     </h2>
   );
