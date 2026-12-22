@@ -1,0 +1,423 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Dubraska Soto — Media Kit 2027 (Mobile-First · COEV Design)
+   Tipografía oficial: Apple SF Pro Display / SF Pro Text con respaldo Inter Variable.
+   Paleta oficial calibrada desde MEDIA KIT DUBRASKA SOTO.psb:
+   - Blanco editorial:   #FFFFFF
+   - Azul cielo hielo:   #E2F3FF / #CFEAFF
+   - Azul cielo acento:  #38BDF8 / #0EA5E9 / #0284C7
+   - Rosa suave fondo:   #FADCF0 (palabra CONTENIDO)
+   - Durazno suave:      #FDD8A4 (palabra MIS MEDIDAS)
+   - Tinta profunda:     #0B1219
+*/
+@theme {
+  --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter Variable", Inter,
+    "Helvetica Neue", Arial, sans-serif;
+  --color-sky-ice: #e4f4ff;
+  --color-sky-soft: #bae6fd;
+  --color-sky-vivid: #38bdf8;
+  --color-sky-deep: #0284c7;
+  --color-blush-word: #f8d8ee;
+  --color-peach-word: #fdd8a4;
+  --color-ink: #0b1219;
+}
+
+@property --metal-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --sky-upgrade-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --tilt-sky-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #ffffff;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.012em;
+  background: #f3f7fb;
+  color: #0b1219;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #bae6fd;
+  color: #0b1219;
+}
+
+/* Cursor parpadeante tipo Mac / PC */
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.92em;
+  margin-left: 0.05em;
+  transform: translateY(0.1em);
+  background: currentColor;
+  border-radius: 1px;
+  animation: caret-blink 0.95s steps(1) infinite;
+}
+
+/* ============================================================
+   Liquid Glass Navbar Azul Cielo (gughigug/liquid-glass-navbar)
+   ============================================================ */
+.du-liquid-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(235, 248, 255, 0.84) 0%,
+    rgba(196, 232, 255, 0.68) 55%,
+    rgba(176, 224, 255, 0.76) 100%
+  );
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 12px 34px rgba(14, 165, 233, 0.24),
+    0 3px 12px rgba(11, 18, 25, 0.08),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 4px rgba(56, 189, 248, 0.28);
+}
+
+.du-sky-orb {
+  background: radial-gradient(
+    circle at 30% 24%,
+    rgba(240, 250, 255, 0.96) 0%,
+    rgba(96, 197, 255, 0.92) 45%,
+    rgba(2, 132, 199, 0.96) 100%
+  );
+  border: 1.8px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 10px 26px rgba(2, 132, 199, 0.42),
+    0 0 0 3px rgba(56, 189, 248, 0.28),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(3, 83, 136, 0.34);
+}
+
+/* ============================================================
+   Liquid Metal Button (johuniq/liquid-metal-button)
+   Usado en TODOS los botones interactivos del Media Kit
+   ============================================================ */
+@keyframes du-metal-spin {
+  from {
+    --metal-angle: 0deg;
+  }
+  to {
+    --metal-angle: 360deg;
+  }
+}
+
+.du-liquid-metal {
+  position: relative;
+  display: inline-flex;
+  border-radius: 9999px;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--metal-angle),
+    #0b1929 0deg,
+    #e0f2fe 45deg,
+    #ffffff 82deg,
+    #38bdf8 130deg,
+    #0284c7 180deg,
+    #bae6fd 228deg,
+    #1e293b 285deg,
+    #f0f9ff 330deg,
+    #0b1929 360deg
+  );
+  animation: du-metal-spin 2.8s linear infinite;
+  box-shadow:
+    0 10px 28px rgba(14, 165, 233, 0.28),
+    0 3px 10px rgba(11, 18, 25, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.du-liquid-metal:hover {
+  animation-duration: 1.4s;
+  transform: translateY(-1.5px) scale(1.025);
+  box-shadow:
+    0 14px 36px rgba(14, 165, 233, 0.42),
+    0 0 22px rgba(125, 211, 252, 0.5);
+}
+
+.du-liquid-metal:active {
+  transform: scale(0.96);
+}
+
+.du-liquid-metal-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #16212c 0%, #090e14 100%);
+  color: #f8fcff;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.du-liquid-metal-inner-light {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #eff8ff 0%, #d4eeff 56%, #bce3ff 100%);
+  color: #0b1219;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(14, 165, 233, 0.22);
+}
+
+.du-liquid-metal-inner::after,
+.du-liquid-metal-inner-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 20%, rgba(255, 255, 255, 0.52) 50%, transparent 80%);
+  transform: translateX(-130%);
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.du-liquid-metal:hover .du-liquid-metal-inner::after,
+.du-liquid-metal:hover .du-liquid-metal-inner-light::after {
+  transform: translateX(130%);
+}
+
+/* ============================================================
+   Metal Upgrade Border en Azul Cielo (larsen66/metal-upgrade-button)
+   Para el borde metálico animado de las 2 fotos de Mis Medidas
+   ============================================================ */
+@keyframes du-sky-upgrade-spin {
+  from {
+    --sky-upgrade-angle: 0deg;
+  }
+  to {
+    --sky-upgrade-angle: 360deg;
+  }
+}
+
+.du-upgrade-sky-border {
+  position: relative;
+  padding: 2.5px;
+  border-radius: 26px;
+  background: conic-gradient(
+    from var(--sky-upgrade-angle),
+    rgba(186, 230, 253, 0.55) 0deg,
+    #ffffff 50deg,
+    #38bdf8 110deg,
+    #0284c7 165deg,
+    #e0f2fe 225deg,
+    #7dd3fc 290deg,
+    rgba(186, 230, 253, 0.55) 360deg
+  );
+  animation: du-sky-upgrade-spin 3.2s linear infinite;
+  box-shadow:
+    0 12px 32px rgba(14, 165, 233, 0.22),
+    0 0 18px rgba(56, 189, 248, 0.22);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease;
+}
+
+.du-upgrade-sky-border:hover,
+.du-upgrade-sky-border[data-open="true"] {
+  box-shadow:
+    0 18px 42px rgba(2, 132, 199, 0.36),
+    0 0 28px rgba(56, 189, 248, 0.42);
+}
+
+/* ============================================================
+   Pricing Plan Tilt Sky-Blue Beam (vovalopuh13/pricing-plan-tilt)
+   ============================================================ */
+@keyframes du-tilt-sky-spin {
+  from {
+    --tilt-sky-angle: 0deg;
+  }
+  to {
+    --tilt-sky-angle: 360deg;
+  }
+}
+
+.du-sky-beam-border {
+  background: conic-gradient(
+    from var(--tilt-sky-angle),
+    rgba(186, 230, 253, 0.16) 0deg,
+    rgba(186, 230, 253, 0.16) 225deg,
+    rgba(56, 189, 248, 0.95) 285deg,
+    #ffffff 320deg,
+    rgba(14, 165, 233, 0.95) 346deg,
+    rgba(186, 230, 253, 0.16) 360deg
+  );
+  animation: du-tilt-sky-spin 4s linear infinite;
+}
+
+/* ============================================================
+   Quarto OTP Animations (codeandchill/quarto-otp-input)
+   ============================================================ */
+@keyframes otp-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-8px);
+  }
+  36% {
+    transform: translateX(7px);
+  }
+  54% {
+    transform: translateX(-5px);
+  }
+  72% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-otp-shake {
+  animation: otp-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* ============================================================
+   Marquees (Derecha -> Izquierda para CONTENIDO, MEDIDAS y Logos)
+   ============================================================ */
+@keyframes marquee-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-ltr {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-word-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 18s linear infinite;
+  will-change: transform;
+}
+
+.marquee-bw-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 44s linear infinite;
+  will-change: transform;
+}
+.marquee-bw-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-brands-row {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl var(--row-dur, 54s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-brands-row-rev {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr var(--row-dur, 58s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-brands-row:hover,
+.marquee-brands-row-rev:hover {
+  animation-play-state: paused;
+}
+
+/* Mascota 3D Du flotación suave */
+@keyframes du-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-du-float {
+  animation: du-float 3.4s ease-in-out infinite;
+}
+
+/* Protección máxima web para página privada de tarifas */
+.no-capture {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media print {
+  .private-pricing-root {
+    display: none !important;
+  }
+}
+
+/* Scrollbars finas dentro de modales */
+.du-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.45) transparent;
+}
+.du-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.du-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.du-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.45);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .du-liquid-metal,
+  .du-upgrade-sky-border,
+  .du-sky-beam-border,
+  .marquee-word-rtl,
+  .marquee-bw-track,
+  .marquee-brands-row,
+  .marquee-brands-row-rev,
+  .animate-du-float {
+    animation: none;
+  }
+}
