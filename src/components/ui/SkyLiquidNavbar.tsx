@@ -5,6 +5,7 @@ import { NAV_ITEMS, type Lang } from "@/data/dubraska";
 
 interface SkyLiquidNavbarProps {
   lang: Lang;
+  active?: boolean;
   onToggleLang: () => void;
   onNavigatePolas: () => void;
 }
@@ -15,19 +16,20 @@ interface SkyLiquidNavbarProps {
  * - Al bajar a las demás secciones: se esconde en una bola circular azul cielo con ícono de flecha
  *   ubicada en la ESQUINA SUPERIOR IZQUIERDA; al tocarla despliega todas las opciones.
  */
-export function SkyLiquidNavbar({ lang, onToggleLang, onNavigatePolas }: SkyLiquidNavbarProps) {
+export function SkyLiquidNavbar({ lang, active: isMainActive = true, onToggleLang, onNavigatePolas }: SkyLiquidNavbarProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("inicio");
   const lastY = useRef(0);
 
   useEffect(() => {
+    if (!isMainActive) return;
     let raf = 0;
 
     const update = () => {
       raf = 0;
       const y = window.scrollY;
-      const pastCover = y > 220;
+      const pastCover = y > 310;
 
       if (pastCover && y > lastY.current + 3) {
         setCollapsed(true);
@@ -51,13 +53,14 @@ export function SkyLiquidNavbar({ lang, onToggleLang, onNavigatePolas }: SkyLiqu
       if (!raf) raf = requestAnimationFrame(update);
     };
 
-    update();
+    const syncRaf = requestAnimationFrame(update);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      cancelAnimationFrame(syncRaf);
       window.removeEventListener("scroll", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [isMainActive]);
 
   const goTo = (id: string) => {
     setMenuOpen(false);

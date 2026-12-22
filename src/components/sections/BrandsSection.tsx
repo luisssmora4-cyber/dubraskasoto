@@ -57,13 +57,13 @@ export function BrandsSection({ lang, onOpenPhoto }: BrandsSectionProps) {
         {t.brandsBoxLabel}
       </p>
 
-      {/* Esfera 3D interactiva (img-sphere) con logos reales sin círculo blanco */}
-      <div className="relative mx-auto flex w-full items-center justify-center overflow-hidden py-1">
+      {/* Esfera 3D interactiva (img-sphere) con logos reales más grandes sin círculo blanco */}
+      <div className="relative -mx-3 flex items-center justify-center overflow-hidden py-1">
         <BrandSphere3D
           items={sphereItems}
-          containerSize={384}
-          sphereRadius={158}
-          baseLogoWidth={72}
+          containerSize={388}
+          sphereRadius={162}
+          baseLogoWidth={96}
           autoRotate
           autoRotateSpeed={0.28}
           onSelect={handleSelectBrand}

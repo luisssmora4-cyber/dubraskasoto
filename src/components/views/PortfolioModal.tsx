@@ -64,7 +64,7 @@ export function PortfolioModal({ open, lang, onClose }: PortfolioModalProps) {
           role="dialog"
           aria-modal="true"
           aria-label={t.portfolioTitle}
-          className="fixed inset-0 z-[92] flex justify-center bg-[#06111B]/85 backdrop-blur-xl"
+          className="fixed inset-0 z-[96] flex justify-center bg-[#06111B]/85 backdrop-blur-xl"
           onClick={onClose}
         >
           <motion.div

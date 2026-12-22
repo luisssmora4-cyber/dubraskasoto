@@ -10,6 +10,7 @@ import { asset } from "@/lib/utils";
 interface AboutMoreModalProps {
   open: boolean;
   lang: Lang;
+  hasOverlayAbove?: boolean;
   onClose: () => void;
   onOpenPortfolio: () => void;
   onOpenPhoto: (src: string, alt?: string) => void;
@@ -73,6 +74,7 @@ function ScrollTypeParagraph({ text, scrollRoot, canStart, onDone }: ScrollParag
 export function AboutMoreModal({
   open,
   lang,
+  hasOverlayAbove = false,
   onClose,
   onOpenPortfolio,
   onOpenPhoto,
@@ -90,14 +92,14 @@ export function AboutMoreModal({
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape" && !hasOverlayAbove) onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
-  }, [open, onClose]);
+  }, [open, hasOverlayAbove, onClose]);
 
   if (typeof document === "undefined") return null;
 
@@ -190,10 +192,7 @@ export function AboutMoreModal({
               <LiquidMetalButton
                 variant="dark"
                 size="md"
-                onClick={() => {
-                  onClose();
-                  onOpenPortfolio();
-                }}
+                onClick={onOpenPortfolio}
               >
                 <span>{t.btnPortfolio}</span>
               </LiquidMetalButton>

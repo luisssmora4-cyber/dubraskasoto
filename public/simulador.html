@@ -436,6 +436,15 @@
           let lastY = 0;
           let velocity = 0;
           let rafId = 0;
+          let scrollTarget = null;
+
+          const applyScrollDelta = (delta) => {
+            if (scrollTarget) {
+              scrollTarget.scrollTop += delta;
+            } else {
+              win.scrollBy({ top: delta, left: 0, behavior: "instant" });
+            }
+          };
 
           const stopMomentum = () => {
             if (rafId) {
@@ -449,7 +458,7 @@
               rafId = 0;
               return;
             }
-            win.scrollBy({ top: velocity, left: 0, behavior: "instant" });
+            applyScrollDelta(velocity);
             velocity *= 0.92;
             rafId = win.requestAnimationFrame(runMomentum);
           };
@@ -478,6 +487,11 @@
             const tag = (target && target.tagName) || "";
             if (tag === "INPUT" || tag === "TEXTAREA") return;
             if (target && target.closest && target.closest("[data-sphere-drag]")) return;
+            const modalScroller = target && target.closest ? target.closest(".du-scroll") : null;
+            scrollTarget =
+              modalScroller && modalScroller.scrollHeight > modalScroller.clientHeight + 2
+                ? modalScroller
+                : null;
             stopMomentum();
             down = true;
             dragged = false;
@@ -496,7 +510,7 @@
             }
             if (dragged) {
               e.preventDefault();
-              win.scrollBy({ top: dy * 1.15, left: 0, behavior: "instant" });
+              applyScrollDelta(dy * 1.15);
               velocity = dy * 1.25;
             }
             lastY = e.clientY;

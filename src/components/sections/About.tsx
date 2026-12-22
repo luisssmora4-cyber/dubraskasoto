@@ -30,7 +30,7 @@ export function About({ lang, onOpenMore, onOpenPortfolio, onOpenPhoto }: AboutP
       ref={ref}
       id="quien-soy"
       aria-label={lang === "es" ? "Quién soy" : "Who am I"}
-      className="relative z-10 -mt-12 w-full overflow-hidden px-3 pb-10 pt-2"
+      className="relative z-20 -mt-[170px] scroll-mt-14 w-full overflow-hidden px-3 pb-10 pt-3"
       style={{
         background:
           "linear-gradient(180deg, #DCEFFF 0%, #E7F5FF 36%, #FFFDF8 80%, #FFFFFF 100%)",

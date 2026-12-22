@@ -31,6 +31,10 @@ export function QuartoOtpInput({ lang, onUnlock }: QuartoOtpInputProps) {
       setStatus("success");
       window.setTimeout(() => {
         onUnlock();
+        window.setTimeout(() => {
+          setDigits(["", "", "", ""]);
+          setStatus("idle");
+        }, 150);
       }, 780);
     } else {
       setStatus("error");

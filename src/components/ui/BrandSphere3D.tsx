@@ -244,7 +244,7 @@ export const BrandSphere3D: React.FC<BrandSphere3DProps> = ({
     }
 
     const depthRatio = (z + actualRadius) / (2 * actualRadius);
-    const scale = 0.56 + depthRatio * 0.58;
+    const scale = 0.62 + depthRatio * 0.58;
 
     return {
       x,
@@ -294,7 +294,7 @@ export const BrandSphere3D: React.FC<BrandSphere3DProps> = ({
 
           const isHovered = hoveredIndex === index;
           const logoW = baseLogoWidth * pos.scale;
-          const logoH = Math.round(logoW * 0.6);
+          const logoH = Math.round(logoW * 0.66);
           const visualScale = isHovered ? 1.24 : 1;
 
           return (
